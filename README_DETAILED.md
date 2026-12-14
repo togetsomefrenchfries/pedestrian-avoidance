@@ -1,8 +1,8 @@
 # Layered dynamic-obstacle avoidance: detailed description
 
-This document describes the whole system, from the simulated world to the scored
-result. It explains each module's algorithm and gives every parameter. For a short
-overview and the run commands, see [README.md](README.md).
+For installation and your first trial, see the [quick start](README.md#quick-start).
+To repeat the paired experiments, follow [Compare controllers](README.md#compare-controllers).
+This guide covers the simulation, controller parameters, scoring and recorded results.
 
 Contents
 
@@ -23,49 +23,48 @@ Contents
 
 ## 1. Current algorithm in one paragraph
 
-The latest algorithm is the **Layered** controller. A TurtleBot3 Burger drives a
+The default controller is **Layered**. A TurtleBot3 Burger drives a
 straight 15 m route at up to 0.22 m/s through eight lanes of moving obstacles.
 **Layer 1** clusters each 2D LiDAR scan. It fits a circle of the pedestrian radius
-to every cluster and tracks each obstacle with a three-mode interacting-multiple-model
+to each eligible cluster and tracks each obstacle with a three-mode interacting-multiple-model
 (IMM) Kalman filter. The three modes are *stationary*, *uniform* (constant velocity)
 and *maneuver* (constant velocity with large process noise). The more an obstacle
 looks like it is changing its motion, the faster its forecast uncertainty grows.
 A constant-turn-rate-and-velocity (CTRV) extended Kalman filter can replace the
-IMM (`--tracker ekf`); it hands the planner the same interface.
+IMM with `--tracker ekf` and publishes the same track format.
 **Layer 2** is Nav2's DWB local planner with a custom critic. The reference path is
 only a soft cost, short reversing is allowed at a cost, and every candidate
 trajectory is checked against the time-matched obstacle forecasts. In the first
-second, the check is a hard worst-case test against any obstacle motion with
-acceleration up to 0.4 m/s². **Layer 3** is a safety supervisor between Nav2 and the
-wheels. If the planner's command (including stopping) is forecast to touch an
-obstacle within 1.5 s, it overrides the command with the best of brake, full
-forward or full reverse, straight or turning. No layer reads Gazebo ground truth;
-it is used only offline for scoring.
+second, the critic checks a reachable set with an assumed obstacle acceleration
+bound of 0.4 m/s². **Layer 3** checks whether even a stopped robot could be hit
+within 1.5 s. It compares braking, forward and reverse commands, including turns.
+Gazebo poses feed the collision referee and offline scoring. The referee can end
+a trial but does not send poses to the controller.
 
 ## 2. Data flow
 
 ```mermaid
-flowchart LR
-  subgraph Gazebo["Gazebo Harmonic (simulation/)"]
-    W[mixed8 world] --> M[mixed_motion: obstacle poses at 50 Hz]
-    R[Burger: LiDAR 5 Hz, IMU 200 Hz, DiffDrive odometry]
-  end
-  R -- /scan --> T
-  R -- "/odom or /wheel/odom, /imu" --> H[heading_odom: wheel / IMU heading / EKF]
-  H -- "/odom, odom→base_footprint TF" --> T
-  T["trial.py + tracking.py + ctrv_ekf.py / imm.py<br/>Layer 1: clusters → tracks"] -- /crowd/tracks --> C
-  T -- "/crowd/reference_path, FollowPath goal" --> C
-  C["Nav2 controller_server 10 Hz<br/>Layer 2: DWB + PredictiveCritic"] -- /cmd_vel_nav --> S
-  T -- /crowd/tracks --> S
-  S["supervisor.py 20 Hz<br/>Layer 3"] -- /cmd_vel --> R
-  G[mixed_truth: referee] -. obstacle_truth.csv, collision .-> T
+flowchart TD
+  W["Gazebo Harmonic · mixed8"] -->|LiDAR| T["Layer 1 · LiDAR tracking"]
+  W -->|Wheel odometry and IMU| H["Localization · wheel, imu or ekf"]
+  H -->|Odometry and TF| T
+  H --> C["Layer 2 · Nav2 DWB and predictive critic"]
+  H --> S["Layer 3 · Safety supervisor"]
+  T -->|Tracks and FollowPath goal| C
+  T -->|Tracks| S
+  C -->|Layered · /cmd_vel_nav| S
+  S -->|/cmd_vel| W
+  C -->|Predictive · /cmd_vel| W
+  W -->|Ground-truth poses| G["Collision referee"]
+  G -.->|Collision event only| T
+  G -->|obstacle_truth.csv| E["Offline evaluation"]
 ```
 
 | Topic | Type | Publisher → subscriber |
 | --- | --- | --- |
 | `/scan` | `sensor_msgs/LaserScan` | Gazebo → tracker, costmap |
 | `/wheel/odom` | `nav_msgs/Odometry` | Gazebo DiffDrive → `heading_odom` (IMU and EKF modes only) |
-| `/odom` + TF `odom→base_footprint` | `nav_msgs/Odometry` | Gazebo DiffDrive (wheel mode) or `heading_odom` → everyone |
+| `/odom`, `/tf` | `nav_msgs/Odometry`, `tf2_msgs/TFMessage` | Gazebo DiffDrive (wheel mode) or `heading_odom` → tracker, Nav2 and supervisor |
 | `/imu` | `sensor_msgs/Imu` | Gazebo → `heading_odom` |
 | `/crowd/tracks` | `crowd_dwb/TrackArray` | tracker → DWB critic, supervisor |
 | `/crowd/reference_path` | `nav_msgs/Path` | tracker node → log only (the path is sent in the FollowPath goal) |
@@ -82,8 +81,8 @@ so `odom` coincides with the world frame up to odometry drift.
 
 The room is 19 m × 7.6 m. Its inner walls are at x = −1.86 m and 16.86 m, and at
 y = ±3.68 m. The robot drives from (0, 0) to (15, 0). The goal tolerance is 0.18 m.
-Eight lanes cross the route, 1.8 m apart. The 1.4 m between two lanes' obstacles is
-enough room for the robot to wait. Each obstacle is a cylinder with radius 0.19 m
+Eight lane centres along the route are spaced 1.8 m apart. The tilted belt and
+arcs also move obstacles along the x-axis, so the gap between lanes varies. Each obstacle is a cylinder with radius 0.19 m
 and height 0.60 m. Eleven or twelve of them are present at a time, five or six of
 them on the two belts.
 
@@ -120,10 +119,9 @@ functions of simulation time. A 50 Hz loop sends them to Gazebo with the
 `UserCommands` services (`set_pose_vector`, `create`, `remove`). Belt and
 variable-speed cylinders are spawned at the entry and removed at the exit, each
 under a new model name. The belts and the variable-speed lane are prefilled at
-t = 0. Because motion depends only on simulation time,
-`--seed` is irrelevant and **`--start`** (the time at which the robot starts
-driving) selects the encounter. Two runs with the same `--start` meet identical
-obstacle motion, which is how controllers are paired.
+t = 0. Obstacle positions depend on simulation time. Use the same
+`--start` for both controllers to match the obstacle schedule. Differences in
+sensor and controller timing can still change the paths the robots take.
 
 ## 4. Localization: three interfaces
 
@@ -176,10 +174,10 @@ n(t)  angle random walk (gyro white noise)             0.015 °/s/√Hz
 w(t)  white noise on each heading reading              0.05 °
 ```
 
-The figures are typical of a consumer MEMS gyro such as the ICM-20648 on the
-Burger's OpenCR board. Over a 90 s run the bias alone turns the heading by about
-0.45°. In the runs below the mean heading error rose from about 0.006° to 0.12°,
-and the position error against Gazebo stayed at 1.5–2.7 cm RMSE.
+Over 90 s, the constant bias alone contributes 0.45° of heading drift. The four
+recorded trials with injected noise had mean absolute yaw errors of 0.12–0.13°
+and position RMSE of 1.5–2.7 cm. The four Layered trials with ideal IMU heading
+had mean absolute yaw errors of 0.019–0.025°.
 
 ## 5. Layer 1: LiDAR obstacle tracking
 
@@ -234,7 +232,8 @@ start new tracks.
 
 ### 5.4 Track management
 
-- New tracks start with zero velocity and covariance diag(0.02, 0.02, 0.4, 0.4).
+- New CV and IMM tracks start with zero velocity and covariance
+  diag(0.02, 0.02, 0.4, 0.4). The CTRV EKF uses the two-point start in §5.5.
 - The radius is smoothed: r ← 0.7 r + 0.3 r_meas.
 - **Motion label.** After at least 3 hits, the velocity's lower confidence bound
   |v| − 1.2816·σ_v (σ_v measured along the velocity direction, a one-sided 90 %
@@ -300,7 +299,8 @@ Each scan runs the standard IMM cycle (Bar-Shalom, Li and Kirubarajan, ch. 11.6)
 4. **Probability update:** μⱼ ∝ c̄ⱼ Λⱼ, floored at 1e-4.
 5. **Output.** The published state and covariance are the moment-matched
    combination Σ μⱼ (Pⱼ + (xⱼ − x̄)(xⱼ − x̄)ᵀ). The published process noise is
-   Σ μⱼ qⱼ.
+   Σ μⱼ qⱼ, with q = 0.002, 0.003 and 1.0 m²/s³ for stationary, uniform and
+   maneuver respectively.
 
 The spread term in the combined covariance and the mode-weighted process noise
 are what make the planner more cautious around obstacles that may be changing
@@ -329,9 +329,10 @@ instead of flipping its heading by π.
 
 A new track has no heading. Its second measurement re-initialises v and θ from the
 displacement between the first two measurements (two-point start):
-v = |Δp|/Δt, θ = atan2(Δp), with variances 2R/Δt² and 2R/|Δp|². If the
-displacement is under 2 cm, the speed starts at 0 and the heading stays unknown
-(variance π²).
+v = |Δp|/Δt and θ = atan2(Δy, Δx). Let R be the position variance per axis.
+The speed variance is min(0.4², 2R/Δt² + 0.02·Δt) and the heading variance is
+min(π², 2R/|Δp|²). For displacement ≤ 2 cm or Δt ≤ 1 ms, speed starts at zero
+and heading variance stays at π². The initial turn-rate variance is 0.3².
 
 The planner side (DWB critic and supervisor) still forecasts each track as constant
 velocity, with the covariance grown by q·t³/3. Each EKF track is therefore published
@@ -416,14 +417,14 @@ trajectory segment [tₖ, tₖ₊₁] and every track:
    across the segment. The closest point in the segment gives the footprint gap
    g = distance − r_robot (0.17 m) − r_obstacle.
 3. **Forecast spread** along the line of sight n:
-   σ² = nᵀ (H P Hᵀ) n + q·t³/3, with H = [I, t·I] and q the track's
-   `process_noise`.
+   σ² = nᵀ (H P Hᵀ) n + q·τ³/3, with τ = age + t, H = [I, τ·I] and q the
+   track's `process_noise`.
 4. **Hard rejections** (moving candidates only):
-   - any g ≤ 0 within the 2 s horizon (predicted swept collision);
+   - any g ≤ 0 from 0.05 s through 2 s (predicted swept collision);
    - **reachable-set check (Layered)**: for lead times up to 1.0 s, reject if
      g < ½·a_max·(age + t)² + 1.0·σ₀. Here a_max = 0.4 m/s² and σ₀ excludes
-     process noise. This holds for any obstacle whose acceleration stays below
-     a_max: reversals, turns and stops included.
+     process noise. This margin depends on the acceleration bound and the
+     accuracy of the track estimate.
 5. **Soft cost.** shortfall = max(0, 0.30 m + σ − g), cost = shortfall²/(1 + t).
    The trajectory's critic cost is the maximum over segments and tracks. So 0.30 m
    is the preferred clearance, widened by the forecast uncertainty, and near-term
@@ -441,9 +442,9 @@ Code: `dynamic_avoidance/supervisor.py`. With the Layered controller, the launch
 file remaps Nav2's output to `/cmd_vel_nav`, and the supervisor alone publishes
 `/cmd_vel`. It ticks at 20 Hz and on every planner command.
 
-**Why.** Stopping is not always safe: an obstacle can walk into a robot that waits
-in its path. DWB cannot reverse faster than −0.10 m/s and only reasons about its
-own soft costs. The supervisor is a small, independent check of the final command.
+A pedestrian can walk into a robot that stops in a crossing lane. DWB limits
+reverse speed to 0.10 m/s. The supervisor checks the final command separately
+and can reverse at 0.22 m/s.
 
 **Rollout.** Each candidate command is held for 2 s and simulated in 0.1 s steps
 with a unicycle model from the current odometry state. It uses the same
@@ -459,17 +460,19 @@ acceleration limits as DWB (0.45 m/s², 4.0 rad/s²). The candidates are:
 **Forecast gap** at each step: the obstacle forecast is p + v·(age + t), clamped
 inside the walls. Then gap = distance − 0.17 − r − 0.5·σ(t), where σ(t) is the
 largest standard deviation of the forecast position covariance
-H P Hᵀ + q·t³/3. The wall clearance of the robot itself also counts as a gap.
+H P Hᵀ + I·q·τ³/3, with τ = age + t and H = [I, τ·I]. The wall clearance of the robot itself also counts as a gap.
 
 **Decision.**
-1. If the planner command's minimum gap within the first 1.5 s is ≥ 0, pass it
-   through.
-2. Otherwise take over with the candidate whose minimum gap over 2 s is largest.
-   It must beat the planner by at least 3 cm, which avoids switching on noise.
-3. Hold a takeover for at least 0.6 s. Release it when the planner's own command
-   has a gap of at least 6 cm again.
-4. If tracks are older than 0.65 s, pass the planner command through: the planner
-   itself then allows only stopping.
+1. In normal operation, pass the planner command through if the minimum gap
+   over the first 1.5 s is nonnegative.
+2. Otherwise compare candidates by their minimum gap over 2 s. A new escape
+   must improve on the current best by more than 3 cm. The current escape
+   needs only a positive improvement.
+3. Hold a takeover for at least 0.6 s before returning to the planner. During
+   a takeover, a planner gap of at least 6 cm over 1.5 s triggers release once
+   the hold expires. Control can also return if no escape wins the comparison.
+4. For stale tracks (older than 0.65 s), clear the takeover and pass through
+   the planner command, using zero if the command has expired.
 
 Each decision is published on `/crowd/supervisor` and logged in `trial.csv`. A
 typical supervisor decision takes about 6 ms with 10 tracks.
@@ -493,14 +496,26 @@ differs as follows:
 
 ## 9. Evaluation and outputs
 
-`python3 -m evaluation.run` (or `bash project.sh run`) creates
-`runs/<controller>-<localization>-start<s>-XXXX/` and starts four things:
-- the Gazebo/Nav2 launch (`simulation/environment.launch.py`);
-- a ROS bag recorder;
-- an independent Gazebo pose observer;
-- the tracker/planner node (`planner.py`).
+From the repository root, `bash project.sh run` builds the plugin and calls
+`python3 -m evaluation.run` with the ROS environment configured. The launcher
+prints the trial directory under `runs/`. A random suffix keeps runs separate.
 
-The run ends at the first of: goal reached, collision, Nav2 failure, or 170 s.
+| Example directory | Configuration |
+| --- | --- |
+| `layered-imm-imu-start6-XXXXXXXX` | Default Layered run, IMM tracks, IMU heading |
+| `layered-ekf-imunoise-start4-XXXXXXXX` | Layered, CTRV EKF tracks, noisy IMU heading |
+| `predictive-imu-start6-XXXXXXXX` | Predictive baseline, constant-velocity tracks, IMU heading |
+
+The runner starts Gazebo and Nav2, a ROS bag recorder, an independent Gazebo
+pose observer and the tracker/planner node. The requested start time is measured
+from the simulation clock. Navigation ends on arrival, collision, Nav2 failure
+or a 170 s navigation timeout. If Nav2 or the sensors miss the start window by
+more than 0.15 s, the trial can end with `missed_start`.
+
+Check `outcome` in `metrics.json` or `trial/result.json`. The runner accepts
+`goal`, `collision`, `timeout` and `nav2_incomplete` as completed experiments.
+Only `goal` indicates arrival. See [troubleshooting](README.md#tests-and-troubleshooting)
+if the trial ends early.
 
 **Collision referee** (`evaluation/mixed_truth.py`). It reads obstacle and robot
 poses directly from Gazebo, writes `obstacle_truth.csv`, and declares a collision
@@ -513,23 +528,28 @@ misses.
 | --- | --- |
 | `settings.json`, `controller.yaml`, `arena.sdf`, `burger.sdf` | Run arguments and the exact configuration used |
 | `trial/trial.csv` | 10 Hz: odometry pose and speed, command, nearest LiDAR return, moving-track counts, goal distance, supervisor decision |
-| `trial/tracks.csv` | Every published track per scan, with forecasts at 0, 0.5, 1, 1.5, 2, 3, 4 s, covariances, process noise, IMM mode probabilities (IMM runs) and turn rate (EKF runs) |
+| `trial/tracks.csv` | Tracks with at least three hits, including tracks withheld from the planner, with forecasts at 0, 0.5, 1, 1.5, 2, 3, 4 s, covariances, process noise, IMM mode probabilities (IMM runs) and turn rate (EKF runs) |
 | `trial/dynamics.csv` | The critic's diagnostic for each chosen command |
 | `trial/result.json` | Outcome, start time, elapsed time, odometry distance |
-| `truth.csv`, `obstacle_truth.csv` | Gazebo robot and obstacle poses (offline only) |
+| `truth.csv`, `obstacle_truth.csv` | Sampled Gazebo robot and obstacle poses for evaluation |
+| `environment.log`, `bag.log` | Gazebo and ROS launch output, and bag recorder messages |
 | `bag/` | ROS bag with scan, TF, odometry, IMU, tracks, commands and diagnostics |
 | `metrics.json` | `evaluation/metrics.py`: outcome, low-speed time, minimum LiDAR return, localization RMSE against Gazebo |
-| `mixed_report.json` | `evaluation/mixed_report.py`, see below |
-| `replay.html` | `evaluation/replay.py`, see below |
+| `mixed_report.json` | Generated separately by `bash project.sh report` |
+| `replay.html` | Generated separately by `bash project.sh replay` |
 
-**`evaluation/mixed_report.py`** reports, for each run:
-- outcome and travel time;
-- the smallest true footprint gap while driving, with the obstacle and time;
-- the largest lateral offset from the route;
-- seconds spent reversing;
-- the number of supervisor takeovers and escape ticks;
-- for IMM runs, the mean mode probabilities per true motion type (belt, harmonic,
-  arc, stop-and-go moving, stop-and-go paused).
+**Report metrics.** `evaluation/mixed_report.py` reads the planner logs and
+sampled obstacle poses. It reports the outcome, elapsed time and minimum
+footprint gap during the trial, including the obstacle name and time of closest
+approach. It also reports the following measurements.
+
+- `max_offset_m` is the largest absolute lateral offset in odometry.
+- `reversing_s` counts 0.1 s per sample with commanded speed below −0.01 m/s.
+- `takeovers` counts transitions from planner control or pass-through into an
+  escape. `escape_ticks` counts 10 Hz trial log rows grouped by escape action.
+- `imm` averages mode probabilities for observed tracks matched within 0.35 m
+  of a true obstacle. Groups cover belts, harmonic sweeps, arcs, variable-speed
+  motion, and moving and paused phases of the stop-and-go walker.
 
 **`evaluation/replay.py`** turns a finished run into one self-contained HTML page
 that needs no ROS or Gazebo to view. It shows:
@@ -540,18 +560,19 @@ that needs no ROS or Gazebo to view. It shows:
 - the reference path;
 - a timeline of true clearance and speed.
 
-Generate replays with:
+After the [default trial](README.md#quick-start), run the following commands
+from the repository root. The wildcard matches all default trials at 6 s.
+Replace it and the prefix with a single printed directory to select one trial.
 
 ```bash
-bash project.sh replay runs/<run>        # one run → runs/<run>/replay.html
-bash project.sh replay runs              # all finished runs + runs/replay_index.html
-bash project.sh replay runs --no-scan    # leave out raw LiDAR (smaller pages)
+bash project.sh report runs/layered-imm-imu-start6-*
+bash project.sh replay runs
 ```
 
-Without the launcher, source ROS 2 and `nav2/install/local_setup.bash`, then run
-`python3 -m evaluation.replay <run or folder>`. The page is a single HTML file with
-the data embedded. Under WSL, open it with
-`explorer.exe "$(wslpath -w runs/replay_index.html)"`.
+Open `runs/replay_index.html` locally. Passing a single trial directory to
+`replay` creates only its `replay.html`. Use `--no-scan` to omit LiDAR returns.
+See [Watch a replay](README.md#watch-a-replay) for WSL instructions and the
+prebuilt pages.
 
 Controls:
 - space plays and pauses;
@@ -561,26 +582,25 @@ Controls:
 - "Jump to closest approach" goes to the smallest true clearance;
 - the URL hash `#t=<s>` or `#closest` opens the page at a given moment.
 
-Generate `mixed_report.json` the same way with `bash project.sh report runs/<run> …`.
-
 ## 10. Results
 
-All runs use the eight-lane `mixed8` scenario and `imu` localization. Gap is the
-smallest true footprint gap while driving: the centre distance minus the robot
-radius (0.105 m) and the obstacle radius (0.19 m), from Gazebo poses. For a collision
-it is reported as contact.
+The recorded runs use the eight-lane `mixed8` scenario and `imu` localization.
+The minimum sampled gap is the centre distance minus the scoring radii of
+0.105 m for the robot and 0.19 m for the obstacle. A collision can occur
+between log samples or after the last planner row, so the recorded minimum
+can be positive even when the referee reports contact.
 
 ### 10.1 Main comparison: Predictive vs Layered (IMM)
 
-| Start | Controller | Outcome | Time (s) | Min true gap (m), obstacle, time | Max offset from route (m) | Reversing (s) | Supervisor takeovers (escape ticks) | Position RMSE vs Gazebo (m) |
+| Start | Controller | Outcome | Time (s) | Min sampled gap (m), obstacle, time | Max odometry offset (m) | Reversing (s) | Supervisor takeovers (escape ticks) | Position RMSE vs Gazebo (m) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 4 s | Predictive | collision, belt 1 | 9.6 | contact, belt 1, 9.5 s | 0.00 | 0 | – | 0.009 |
+| 4 s | Predictive | collision, belt 1 | 9.6 | 0.024, belt 1, 9.5 s | 0.00 | 0 | – | 0.009 |
 | 4 s | Layered (IMM) | goal | 83.4 | 0.144, tilted belt, 25.2 s | 0.13 | 2.0 | 3 (forward 41, reverse 18, forward-left 7, reverse-right 2) | 0.013 |
-| 6 s | Predictive | collision, belt 1 | 7.8 | contact, belt 1, 7.8 s | 0.01 | 0 | – | 0.005 |
+| 6 s | Predictive | collision, belt 1 | 7.8 | 0.001, belt 1, 7.8 s | 0.01 | 0 | – | 0.005 |
 | 6 s | Layered (IMM) | goal | 97.5 | 0.143, harmonic sweep 2, 52.0 s | 0.14 | 5.1 | 7 (forward 55, reverse 47, forward-left 8, forward-right 4, reverse-right 2) | 0.047 |
 
-Times are from the robot's start to the end of the run. Escape ticks count 20 Hz
-ticks with that escape in control.
+Times are from the robot's start to the end of the run. Escape counts come
+from the 10 Hz trial log. The supervisor itself runs a 20 Hz timer.
 
 **Why Predictive fails.** Both collisions happen at the first conveyor belt
 (x = 1.2 m), before the robot has covered 1.1 m.
@@ -607,8 +627,8 @@ forecast clear by 6 cm, and the robot crosses behind the person.
 At 4 s this is followed by two short takeovers at the belts and a smooth run to the
 goal. At 6 s the robot gets out of phase with the second belt (x ≈ 3.0 m) and then
 meets the next lanes at awkward moments, with takeovers at x ≈ 3.0, 4.5, 6.7 and
-8.1 m. It waits longer (about 19 s stopped in total against 11 s) and arrives
-14 s later.
+8.1 m. It spends 12.4 s at low speed compared with 7.6 s in the other run and
+arrives 14.1 s later.
 
 **IMM mode probabilities** (Layered, mean over scans in which the track was
 observed, start 4 s / 6 s):
@@ -622,25 +642,28 @@ observed, start 4 s / 6 s):
 | Stop-and-go, paused | 0.80 / 0.79 | 0.15 / 0.16 | 0.05 / 0.05 | 55 / 67 |
 | Variable speed | 0.06 / 0.04 | 0.91 / 0.94 | 0.02 / 0.02 | 94 / 109 |
 
-The paused walker is recognised as stationary about 80 % of the time. The smooth
-motions are labelled uniform; the retuned maneuver mode (q = 1.0) is rarely
-needed.
+The mean stationary probability for a paused walker was 0.80 and 0.79 in the
+two trials. For smoothly moving obstacles, the uniform mode had the highest
+mean probability in every group.
 
 ### 10.2 Supplementary: EKF tracker and IMU heading error
 
-The same two start times with `--tracker ekf`, and with `--imu-noise` for both
-trackers. The four `--imu-noise` runs ran at the same time on one machine.
+The six supplementary trials use the same two start times. The four trials
+with injected IMU error ran concurrently. The table includes the two main
+Layered runs for comparison. Clearances come from `mixed_report.json`.
+Low-speed time is `motion.low_speed_s` from `metrics.json`, which accumulates
+time with absolute odometry speed below 0.02 m/s during navigation.
 
-| Start | Tracker | IMU | Outcome | Time (s) | Min true clearance (cm) | Takeovers | Stopped (s) | Position RMSE (m) |
+| Start | Tracker | IMU | Outcome | Time (s) | Min sampled gap (cm) | Takeovers | Low-speed time (s) | Position RMSE (m) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 4 s | IMM (main run) | ideal | goal | 83.4 | 14.5 | 3 | 11 | 0.013 |
-| 4 s | EKF | ideal | goal | 81.8 | 15.8 | 3 | 9 | 0.025 |
-| 4 s | EKF | heading error | goal | 99.7 | 15.0 | 7 | 20 | 0.018 |
-| 4 s | IMM | heading error | goal | 99.9 | 12.2 | 8 | 21 | 0.027 |
-| 6 s | IMM (main run) | ideal | goal | 97.5 | 14.3 | 7 | 19 | 0.047 |
-| 6 s | EKF | ideal | goal | 79.9 | 16.4 | 3 | 8 | 0.028 |
-| 6 s | EKF | heading error | goal | 97.7 | 16.8 | 7 | 18 | 0.015 |
-| 6 s | IMM | heading error | goal | 97.8 | 14.3 | 7 | 19 | 0.020 |
+| 4 s | IMM (main run) | ideal | goal | 83.4 | 14.4 | 3 | 7.6 | 0.013 |
+| 4 s | EKF | ideal | goal | 81.8 | 15.8 | 3 | 5.9 | 0.025 |
+| 4 s | EKF | heading error | goal | 99.7 | 14.9 | 7 | 10.9 | 0.018 |
+| 4 s | IMM | heading error | goal | 99.9 | 12.2 | 8 | 13.2 | 0.027 |
+| 6 s | IMM (main run) | ideal | goal | 97.5 | 14.3 | 7 | 12.4 | 0.047 |
+| 6 s | EKF | ideal | goal | 79.9 | 16.4 | 3 | 5.5 | 0.028 |
+| 6 s | EKF | heading error | goal | 97.7 | 16.7 | 7 | 9.1 | 0.015 |
+| 6 s | IMM | heading error | goal | 97.8 | 14.3 | 7 | 11.8 | 0.020 |
 
 All runs reach the goal. In every run the first takeovers are at the belts
 (x ≈ 1.1–1.3 m and 2.9–3.0 m). What follows depends on whether the
@@ -649,8 +672,8 @@ robot gets across the second belt (x ≈ 3.0 m) before the next person:
 - if it does not, it meets the following lanes at awkward moments (takeovers near
   x ≈ 4.5, 6.4, 8.0 and 10.3 m) and needs about 98–100 s.
 
-The heading error itself is small: the mean heading error is about 0.12° and the
-position error stays under 3 cm. Small changes in pose or timing are enough to tip
+In the four trials with injected IMU noise, mean absolute yaw error was
+0.12–0.13° and position RMSE stayed below 3 cm. Small changes in pose or timing are enough to tip
 the robot into either outcome, and the IMM main run at 6 s took the slow branch
 without any heading error. With two runs per case, the data does not show whether
 the heading error or ordinary run-to-run variation (here also a busy machine)
@@ -694,9 +717,8 @@ git).
 - **Small sample.** Two start times, one main run each. ROS timing makes repeated
   runs differ, and on this scenario it decides whether the robot gets across the
   second belt in time, which changes the run time by up to 20 s.
-- **Waiting, not detouring.** The Layered robot stays within 0.15 m of the
-  centreline. It avoids collisions by waiting and by short supervisor escapes,
-  not by driving around obstacles.
+- **Limited lateral movement.** In these trials Layered stayed within 0.15 m of
+  the centreline in odometry. It relied on waiting and short supervisor escapes.
 - **Fast obstacles.** The supervisor's reverse escape assumes obstacles slower than
   about 0.45 m/s. With transverse sweeps of up to 1.3 m/s (about six times the
   robot's speed) Layered also collided in a separate test: no escape kept a
@@ -713,5 +735,5 @@ git).
 - **The supervisor uses the same forecasts as the planner.** It protects against
   the planner's choices, not against a wrong track.
 - **Sensors.** The Gazebo IMU orientation is exact unless `--imu-noise` is used,
-  and the LiDAR is the stock 5 Hz model. Obstacles are kinematic cylinders moved by pose commands, not simulated
-  people.
+  and the LiDAR is the stock 5 Hz model. Gazebo represents pedestrians as
+  kinematic cylinders moved by pose commands.
