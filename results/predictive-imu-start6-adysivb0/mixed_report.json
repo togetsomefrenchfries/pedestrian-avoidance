@@ -1,0 +1,13 @@
+{
+  "run": "predictive-imu-start6-adysivb0",
+  "outcome": "collision",
+  "elapsed_s": 38.2,
+  "min_gap_m": 0.012,
+  "min_gap_obstacle": "crowd_obstacle_shm2",
+  "min_gap_at_s": 38.1,
+  "max_offset_m": 0.03,
+  "reversing_s": 0.0,
+  "takeovers": 0,
+  "escape_ticks": {},
+  "imm": {}
+}

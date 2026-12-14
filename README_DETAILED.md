@@ -446,7 +446,50 @@ repository. Gap is the smallest true footprint gap while driving: robot radius
 0.105 m plus obstacle radius 0.19 m subtracted from the centre distance, taken from
 Gazebo poses. For a collision it is the last logged gap before the referee fired.
 
-_The 4 s and 6 s runs are in progress; this table will be added when they finish._
+| Start | Controller | Outcome | Time (s) | Min true gap (m), obstacle, time | Max offset from route (m) | Reversing (s) | Supervisor takeovers (escape ticks) | Position RMSE vs Gazebo (m) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 s | Predictive | collision, harmonic lane 2 | 40.0 | −0.004, shm2, 40.0 s | 0.02 | 0 | – | 0.014 |
+| 4 s | Layered | goal | 80.7 | 0.179, shm2, 40.5 s | 0.02 | 1.8 | 1 (reverse 15, reverse-right 2) | 0.020 |
+| 6 s | Predictive | collision, harmonic lane 2 | 38.2 | 0.012, shm2, 38.1 s | 0.03 | 0 | – | 0.015 |
+| 6 s | Layered | goal | 78.7 | 0.193, shm2, 38.5 s | 0.04 | 1.7 | 1 (reverse 14, reverse-right 3) | 0.010 |
+
+Times are from the robot's start to the end of the run. Supervisor escape ticks
+count 20 Hz ticks with that escape in control.
+
+**What happens** (from `trial.csv`). Both pairs meet the same situation. The
+robot crosses the belts and the first harmonic lane at full speed. It then reaches
+the second harmonic lane (x = 7.8 m) while that obstacle sweeps toward the route at
+up to 0.42 m/s.
+- **Predictive** keeps driving and the sweep reaches it at x ≈ 7.6 m.
+- **Layered** also drives at 0.22 m/s up to x ≈ 7.7 m. There DWB commands a stop,
+  but the supervisor forecasts that even stopping leaves a negative gap
+  (−0.16 m) within 1.5 s. It takes over and reverses at −0.22 m/s, mostly
+  straight, briefly turning right, for about 1.7 s, back to x ≈ 7.3 m. The
+  smallest true gap during this escape is 0.18–0.19 m. It hands control back when
+  the planner's command is forecast clear by 6 cm. DWB waits about 1.5 s for the
+  sweep to pass, then crosses behind it.
+
+There are no further takeovers on the rest of the route.
+
+**IMM mode probabilities** (Layered, mean over scans in which the track was
+observed, start 4 s / 6 s):
+
+| True motion | Stationary | Uniform | Maneuver | Scans |
+| --- | --- | --- | --- | --- |
+| Belt | 0.01 / 0.01 | 0.91 / 0.91 | 0.08 / 0.08 | 370 / 362 |
+| Harmonic | 0.12 / 0.12 | 0.82 / 0.81 | 0.07 / 0.07 | 348 / 350 |
+| Arc | 0.12 / 0.11 | 0.82 / 0.82 | 0.07 / 0.07 | 208 / 207 |
+| Stop-and-go, moving | 0.06 / 0.06 | 0.76 / 0.76 | 0.17 / 0.17 | 101 / 100 |
+| Stop-and-go, paused | 0.81 / 0.81 | 0.13 / 0.13 | 0.05 / 0.05 | 60 / 60 |
+
+The paused walker is recognised as stationary, and the stop-and-go walker carries
+the most maneuver probability while moving (it starts and stops every few
+seconds). Smooth sweeps are mostly labelled uniform.
+
+The per-run files are in [`results/`](results/): `metrics.json`,
+`mixed_report.json`, `trial/result.json`, `settings.json`, and a `replay.html`
+page for each run, with [`results/replay_index.html`](results/replay_index.html)
+as the index. The full logs and bags stay in the local `runs/` folder (not in git).
 
 ## 11. Code map
 
@@ -475,8 +518,8 @@ _The 4 s and 6 s runs are in progress; this table will be added when they finish
 
 - **Small sample.** The comparison uses two start times, one run each. ROS timing
   makes repeated runs differ slightly.
-- **Waiting, not detouring.** The Layered robot stays within about 0.15 m of the
-  centreline. It avoids collisions by waiting and by short supervisor reverse
+- **Waiting, not detouring.** The Layered robot stays within a few centimetres of
+  the centreline in these runs (0.15 m at most in earlier sweeps). It avoids collisions by waiting and by short supervisor reverse
   escapes, not by driving around obstacles.
 - **IMM labels.** The IMM separates paused from moving obstacles well. Smooth
   reversals and the arc are mostly labelled *uniform*: they change velocity slowly

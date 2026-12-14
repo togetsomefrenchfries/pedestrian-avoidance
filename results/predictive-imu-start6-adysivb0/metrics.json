@@ -1,0 +1,27 @@
+{
+  "outcome": "collision",
+  "detail": "crowd_obstacle_shm2: circular footprint overlap",
+  "start_sim_s": 6.0,
+  "elapsed_s": 38.150000000000006,
+  "odom_distance_m": 7.583440196078387,
+  "goal_distance_m": 7.41906813585541,
+  "bag_saved": true,
+  "motion": {
+    "mode": "predictive",
+    "state": "collision",
+    "last_sample_s": 38.1,
+    "low_speed_s": 1.9,
+    "sampled_distance_m": 7.583440196078387,
+    "min_lidar_m": 0.1255331928052807,
+    "peak_moving_tracks": 4
+  },
+  "last_matched_sim_s": 44.1,
+  "position_rmse_m": 0.015360149183538504,
+  "max_position_error_m": 0.04786437445965892,
+  "mean_abs_yaw_error_deg": 0.028365888464162478,
+  "last_true_xy_m": [
+    7.550689265335713,
+    0.03271703180499674
+  ],
+  "true_goal_distance_m": 7.449382580170971
+}

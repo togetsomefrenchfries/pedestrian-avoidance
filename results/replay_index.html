@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Replays · runs</title>
+<style>
+body { margin: 0; font: 13px/1.45 system-ui, sans-serif; background: #f9f9f9; color: #191919; }
+main { padding: 18px 22px; }
+h1 { font-size: 17px; margin: 0 0 10px; }
+table { border-collapse: collapse; background: #fff; border: 1px solid rgba(11,11,11,.1); }
+th, td { padding: 5px 12px; text-align: left; border-bottom: 1px solid #e7e7e7; font-variant-numeric: tabular-nums; }
+th { color: #666; font-weight: 600; cursor: pointer; user-select: none; }
+td:nth-child(n+4) { text-align: right; }
+a { color: #1f6fc9; }
+@media (prefers-color-scheme: dark) {
+  body { background: #0b0b0b; color: #efefef; } table { background: #191919; border-color: rgba(255,255,255,.1); }
+  th { color: #9c9c9c; } th, td { border-color: #303030; } a { color: #6aaaf0; }
+}
+</style></head><body><main>
+<h1>Trial replays · runs</h1>
+<p style="color:#888">Click a run to open its replay. Click a header to sort.</p>
+<table id="t"><thead><tr><th>Run</th><th>Crowd</th><th>Mode</th><th>Seed</th><th>Outcome</th>
+<th>Time (s)</th><th>Min true clearance (cm)</th><th>Min LiDAR (cm)</th></tr></thead>
+<tbody>
+<tr><td><a href="layered-imu-start4-9pqxsc74/replay.html">layered-imu-start4-9pqxsc74</a></td><td>mixed6</td><td>layered</td><td></td><td>goal</td><td>80.7</td><td>17.9</td><td>26.7</td></tr>
+<tr><td><a href="layered-imu-start6-5r6e8w6v/replay.html">layered-imu-start6-5r6e8w6v</a></td><td>mixed6</td><td>layered</td><td></td><td>goal</td><td>78.7</td><td>19.3</td><td>27.0</td></tr>
+<tr><td><a href="predictive-imu-start4-y7tv6bst/replay.html">predictive-imu-start4-y7tv6bst</a></td><td>mixed6</td><td>predictive</td><td></td><td>collision</td><td>40.0</td><td>-5.2</td><td>15.9</td></tr>
+<tr><td><a href="predictive-imu-start6-adysivb0/replay.html">predictive-imu-start6-adysivb0</a></td><td>mixed6</td><td>predictive</td><td></td><td>collision</td><td>38.2</td><td>-2.8</td><td>12.6</td></tr>
+</tbody></table></main>
+<script>
+document.querySelectorAll('th').forEach((th, col) => th.onclick = () => {
+  const body = document.querySelector('tbody'), rows = [...body.rows];
+  const dir = th.dataset.dir = th.dataset.dir === 'asc' ? 'desc' : 'asc';
+  rows.sort((a, b) => { const x = a.cells[col].textContent, y = b.cells[col].textContent;
+    const nx = parseFloat(x), ny = parseFloat(y);
+    const c = Number.isNaN(nx) || Number.isNaN(ny) ? x.localeCompare(y) : nx - ny;
+    return dir === 'asc' ? c : -c; });
+  rows.forEach(r => body.appendChild(r));
+});
+</script></body></html>

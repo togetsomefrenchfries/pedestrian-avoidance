@@ -63,7 +63,17 @@ writes a new folder under `runs/`.
 Paired runs at start times 4 s and 6 s, `imu` localization. Gap is the smallest true
 footprint gap from Gazebo poses (robot radius 0.105 m, obstacle radius 0.19 m).
 
-_The 4 s and 6 s runs are in progress; this table will be added when they finish._
+| Start | Predictive (baseline) | Layered | Layered reversing | Supervisor takeovers |
+| --- | --- | --- | --- | --- |
+| 4 s | collision with harmonic lane 2 after 40.0 s | goal in 80.7 s, min gap 0.18 m | 1.8 s | 1 |
+| 6 s | collision with harmonic lane 2 after 38.2 s | goal in 78.7 s, min gap 0.19 m | 1.7 s | 1 |
+
+In both pairs the baseline drives into the second harmonic sweep at x ≈ 7.6 m.
+Layered reaches the same spot, where even stopping is forecast to be hit. The
+supervisor reverses it for about 1.7 s, it waits for the sweep to pass, and it then
+crosses behind it. Open
+[`results/replay_index.html`](results/replay_index.html) in a browser to watch the
+four runs.
 
 Details, per-run IMM statistics and limitations are in
 [README_DETAILED.md](README_DETAILED.md#10-results).

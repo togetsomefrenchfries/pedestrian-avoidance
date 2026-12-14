@@ -1,0 +1,8 @@
+{
+  "controller": "predictive",
+  "start": 4.0,
+  "localization": "imu",
+  "gui": false,
+  "domain": 91,
+  "scenario": "mixed6"
+}

@@ -1,0 +1,8 @@
+{
+  "outcome": "collision",
+  "detail": "crowd_obstacle_shm2: circular footprint overlap",
+  "start_sim_s": 6.0,
+  "elapsed_s": 38.150000000000006,
+  "odom_distance_m": 7.583440196078387,
+  "goal_distance_m": 7.41906813585541
+}

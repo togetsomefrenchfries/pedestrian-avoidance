@@ -1,0 +1,47 @@
+{
+  "run": "layered-imu-start6-5r6e8w6v",
+  "outcome": "goal",
+  "elapsed_s": 78.7,
+  "min_gap_m": 0.193,
+  "min_gap_obstacle": "crowd_obstacle_shm2",
+  "min_gap_at_s": 38.5,
+  "max_offset_m": 0.04,
+  "reversing_s": 1.7,
+  "takeovers": 1,
+  "escape_ticks": {
+    "reverse-right": 3,
+    "reverse": 14
+  },
+  "imm": {
+    "arc": {
+      "stationary": 0.11,
+      "uniform": 0.82,
+      "maneuver": 0.07,
+      "scans": 207
+    },
+    "belt": {
+      "stationary": 0.01,
+      "uniform": 0.91,
+      "maneuver": 0.08,
+      "scans": 362
+    },
+    "shm": {
+      "stationary": 0.12,
+      "uniform": 0.81,
+      "maneuver": 0.07,
+      "scans": 350
+    },
+    "stop_go moving": {
+      "stationary": 0.06,
+      "uniform": 0.76,
+      "maneuver": 0.17,
+      "scans": 100
+    },
+    "stop_go paused": {
+      "stationary": 0.81,
+      "uniform": 0.13,
+      "maneuver": 0.05,
+      "scans": 60
+    }
+  }
+}
