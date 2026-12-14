@@ -58,6 +58,53 @@ writes a new folder under `runs/`.
 | `bash project.sh replay runs/<run>` or `runs` | Self-contained HTML replay of a run, or of every run in a folder plus an index page |
 | `bash project.sh test` | Build, then run the Python and C++ unit tests |
 
+## Visualize a run (HTML replay)
+
+`evaluation/replay.py` turns finished runs into self-contained HTML pages that open
+in any browser. Viewing them needs no ROS or Gazebo.
+
+```bash
+# one run: writes runs/<run>/replay.html
+bash project.sh replay runs/layered-imu-start6-XXXXXXXX
+
+# every finished run in a folder: one replay.html per run, plus runs/replay_index.html
+bash project.sh replay runs
+
+# smaller and faster page, without the raw LiDAR layer
+bash project.sh replay runs --no-scan
+```
+
+The same command without the launcher is
+`python3 -m evaluation.replay <run or folder>`, after
+`source /opt/ros/jazzy/setup.bash && source nav2/install/local_setup.bash`. Without
+ROS sourced, the page is still written, but without the LiDAR returns from the
+bag. Runs without `metrics.json` (unfinished runs) are skipped.
+
+Open a page directly. Under WSL, use the Windows browser:
+
+```bash
+explorer.exe "$(wslpath -w runs/replay_index.html)"
+```
+
+The page shows:
+- the Gazebo robot pose (solid) and the odometry pose the planner used (dashed);
+- the true obstacles;
+- LiDAR tracks with 2σ ellipses and their 1 s and 2 s forecasts;
+- raw LiDAR returns;
+- the reference path;
+- a timeline of true clearance and speed. Click or drag the timeline to seek.
+
+Controls:
+- space plays or pauses;
+- ←/→ moves 1 s, and Shift+←/→ moves one 0.1 s frame;
+- scroll to zoom, drag to pan;
+- **Jump to closest approach** moves to the smallest true clearance;
+- add `#t=38.5` (seconds after the robot starts) or `#closest` to the page URL to
+  open at that moment.
+
+The replays of the final runs are already in
+[`results/replay_index.html`](results/replay_index.html).
+
 ## Results
 
 Paired runs at start times 4 s and 6 s, `imu` localization. Gap is the smallest true

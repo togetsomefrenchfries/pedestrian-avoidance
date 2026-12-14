@@ -436,8 +436,28 @@ that needs no ROS or Gazebo to view. It shows:
 - the reference path;
 - a timeline of true clearance and speed.
 
-Keys: space plays and pauses, ←/→ steps 1 s. The page also has a "jump to closest
-approach" button. A folder of runs also gets `replay_index.html`.
+Generate replays with:
+
+```bash
+bash project.sh replay runs/<run>        # one run → runs/<run>/replay.html
+bash project.sh replay runs              # all finished runs + runs/replay_index.html
+bash project.sh replay runs --no-scan    # leave out raw LiDAR (smaller pages)
+```
+
+Without the launcher, source ROS 2 and `nav2/install/local_setup.bash`, then run
+`python3 -m evaluation.replay <run or folder>`. The page is a single HTML file with
+the data embedded. Under WSL, open it with
+`explorer.exe "$(wslpath -w runs/replay_index.html)"`.
+
+Controls:
+- space plays and pauses;
+- ←/→ steps 1 s, and Shift+←/→ steps 0.1 s;
+- scroll zooms and drag pans;
+- clicking the timeline seeks;
+- "Jump to closest approach" goes to the smallest true clearance;
+- the URL hash `#t=<s>` or `#closest` opens the page at a given moment.
+
+Generate `mixed_report.json` the same way with `bash project.sh report runs/<run> …`.
 
 ## 10. Results
 
