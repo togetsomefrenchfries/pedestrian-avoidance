@@ -1,0 +1,12 @@
+/runs/
+/nav2/build/
+/nav2/install/
+/nav2/log/
+__pycache__/
+*.pyc
+/.vscode/
+/.idea/
+/.venv/
+/.env
+*.db3
+*.mcap
