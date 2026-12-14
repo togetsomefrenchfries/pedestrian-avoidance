@@ -1,4 +1,4 @@
-"""Obstacle motion process for the mixed6 scenario.
+"""Obstacle motion process for the mixed8 scenario.
 
 This process has no robot sensor subscriptions. It only reads simulation time
 and moves the obstacles through Gazebo services (see simulation/mixed_motion.py).

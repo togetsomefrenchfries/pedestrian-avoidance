@@ -73,7 +73,9 @@ class ImmModeTests(unittest.TestCase):
     def test_forecast_variance_grows_with_caution(self):
         _, belt = run(lambda t: (2.2, -2.4 + 0.30 * t), 10.)
         _, still = run(lambda t: (3., 1.), 6.)
-        self.assertLess(still.forecast(3.)[1][1, 1], belt.forecast(3.)[1][1, 1])
+        # A paused walker may set off again, so its forecast is wider than a
+        # steady belt's, which keeps the tightest forecast.
+        self.assertGreater(still.forecast(3.)[1][1, 1], belt.forecast(3.)[1][1, 1])
         belt.mode_probability = np.array([0., 0., 1.])
         cautious = belt.forecast(3.)[1][1, 1]
         belt.mode_probability = np.array([0., 1., 0.])

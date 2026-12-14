@@ -8,7 +8,7 @@ Contents
 
 1. [Current algorithm in one paragraph](#1-current-algorithm-in-one-paragraph)
 2. [Data flow](#2-data-flow)
-3. [The mixed6 scenario](#3-the-mixed6-scenario)
+3. [The mixed8 scenario](#3-the-mixed8-scenario)
 4. [Localization: three interfaces](#4-localization-three-interfaces)
 5. [Layer 1: LiDAR obstacle tracking](#5-layer-1-lidar-obstacle-tracking)
 6. [Layer 2: the local planner (Nav2 DWB and the predictive critic)](#6-layer-2-the-local-planner)
@@ -24,12 +24,14 @@ Contents
 ## 1. Current algorithm in one paragraph
 
 The latest algorithm is the **Layered** controller. A TurtleBot3 Burger drives a
-straight 15 m route at up to 0.22 m/s through six lanes of moving obstacles.
+straight 15 m route at up to 0.22 m/s through eight lanes of moving obstacles.
 **Layer 1** clusters each 2D LiDAR scan. It fits a circle of the pedestrian radius
 to every cluster and tracks each obstacle with a three-mode interacting-multiple-model
 (IMM) Kalman filter. The three modes are *stationary*, *uniform* (constant velocity)
 and *maneuver* (constant velocity with large process noise). The more an obstacle
 looks like it is changing its motion, the faster its forecast uncertainty grows.
+A constant-turn-rate-and-velocity (CTRV) extended Kalman filter can replace the
+IMM (`--tracker ekf`); it hands the planner the same interface.
 **Layer 2** is Nav2's DWB local planner with a custom critic. The reference path is
 only a soft cost, short reversing is allowed at a cost, and every candidate
 trajectory is checked against the time-matched obstacle forecasts. In the first
@@ -45,13 +47,13 @@ it is used only offline for scoring.
 ```mermaid
 flowchart LR
   subgraph Gazebo["Gazebo Harmonic (simulation/)"]
-    W[mixed6 world] --> M[mixed_motion: obstacle poses at 50 Hz]
+    W[mixed8 world] --> M[mixed_motion: obstacle poses at 50 Hz]
     R[Burger: LiDAR 5 Hz, IMU 200 Hz, DiffDrive odometry]
   end
   R -- /scan --> T
   R -- "/odom or /wheel/odom, /imu" --> H[heading_odom: wheel / IMU heading / EKF]
   H -- "/odom, odom→base_footprint TF" --> T
-  T["trial.py + tracking.py + imm.py<br/>Layer 1: clusters → tracks"] -- /crowd/tracks --> C
+  T["trial.py + tracking.py + ctrv_ekf.py / imm.py<br/>Layer 1: clusters → tracks"] -- /crowd/tracks --> C
   T -- "/crowd/reference_path, FollowPath goal" --> C
   C["Nav2 controller_server 10 Hz<br/>Layer 2: DWB + PredictiveCritic"] -- /cmd_vel_nav --> S
   T -- /crowd/tracks --> S
@@ -76,31 +78,49 @@ flowchart LR
 All planning happens in the `odom` frame. The robot starts at the origin facing +x,
 so `odom` coincides with the world frame up to odometry drift.
 
-## 3. The mixed6 scenario
+## 3. The mixed8 scenario
 
 The room is 19 m × 7.6 m. Its inner walls are at x = −1.86 m and 16.86 m, and at
 y = ±3.68 m. The robot drives from (0, 0) to (15, 0). The goal tolerance is 0.18 m.
-Six lanes cross the route, 2.2 m apart. Each obstacle is a cylinder with radius
-0.19 m and height 0.60 m. Six to eight of them are present at a time.
+Eight lanes cross the route, 1.8 m apart. The 1.4 m between two lanes' obstacles is
+enough room for the robot to wait. Each obstacle is a cylinder with radius 0.19 m
+and height 0.60 m. Eleven or twelve of them are present at a time, five or six of
+them on the two belts.
 
 | Lane x (m) | Motion | Speed | Timing and extent |
 | --- | --- | --- | --- |
-| 1.2 | Conveyor belt, perpendicular to the route | 0.42 m/s constant | y = −3.4 → +3.4 m. A new cylinder spawns every 12 s and lives 16.19 s |
-| 3.4 | Conveyor belt, tilted 10° from perpendicular | 0.42 m/s constant | 6.905 m passage, lifetime 16.44 s, births offset by 6 s |
-| 5.6 | Simple harmonic, transverse | 0.36 m/s peak | Amplitude 1.8 m, period 31.42 s, phase 0.7 rad |
-| 7.8 | Simple harmonic, transverse | 0.42 m/s peak | Amplitude 1.8 m, period 26.93 s, phase 2.2 rad |
-| 10.0 | Back and forth along a 45° arc | 0.40 m/s peak | Radius 4.584 m, arc length 3.6 m (same as the harmonic span), period 28.27 s |
-| 12.2 | Straight stop-and-go | 0.40 m/s moving | y = −1.8 → +1.8 m. 3 s pauses at y = 0 and at both ends; 30 s cycle |
+| 1.2 | Conveyor belt, perpendicular to the route | 0.42 m/s constant | y = −3.4 → +3.4 m. A new cylinder spawns every 6 s (2.52 m apart) and lives 16.19 s |
+| 3.0 | Conveyor belt, tilted 10° from perpendicular | 0.42 m/s constant | 6.905 m passage, lifetime 16.44 s, every 6 s, births offset by 3 s from belt 1 |
+| 4.8 | Simple harmonic, transverse | 0.36 m/s peak | Amplitude 1.8 m, period 31.42 s, phase 0.7 rad |
+| 6.6 | Simple harmonic, transverse | 0.42 m/s peak | Amplitude 1.8 m, period 26.93 s, phase 2.2 rad |
+| 8.4 | Back and forth along a 45° arc, ends bent toward the start | 0.40 m/s peak | Radius 4.584 m, arc length 3.6 m (same as the harmonic span), period 28.27 s |
+| 10.2 | Mirrored arc: same arc, ends bent toward the goal | 0.43 m/s peak | Same radius and arc length, period 26.30 s, phase 2.6 rad |
+| 12.0 | Straight stop-and-go | 0.40 m/s moving | y = −1.8 → +1.8 m. 3 s pauses at y = 0 and at both ends; 30 s cycle |
+| 13.8 | Variable-speed walker, fast–slow–fast | 0.42 → 0.10 → 0.42 m/s | One-way passages y = +3.4 → −3.4 m, one person at a time, 26.15 s each |
 
-The arc angle is θ(t) = (π/8)·sin(0.40/1.8·t + 1.1). Its centre is at
-x = 10.0 − 4.584 m, so the arc passes through the lane point (10.0, 0). The fastest
-obstacle moves at 0.42 m/s, almost twice the robot's top speed.
+**The arcs.** The first arc's angle is θ(t) = (π/8)·sin(0.40/1.8·t + 1.1). Its
+centre is at x = 8.4 − 4.584 m, so it passes through (8.4, 0) and its ends lean
+0.35 m toward the start. The mirrored arc uses θ(t) = (π/8)·sin(0.43/1.8·t + 2.6),
+with its centre at x = 10.2 + 4.584 m, so its ends lean 0.35 m toward the goal.
+
+**The variable-speed walker.** Speed along a passage is
+v(a) = 0.26 + 0.16·cos(2πa/D) at age a, with D = 6.8 m / 0.26 m/s = 26.15 s. The
+walker enters fast (0.42 m/s), slows smoothly to 0.10 m/s exactly where it crosses
+the route (y = 0), and speeds up again to 0.42 m/s at the exit. Its acceleration is
+smooth and at most 0.038 m/s², and it never stops. Unlike the stop-and-go walker,
+its velocity changes continuously, so a constant-velocity forecast is always
+slightly wrong rather than suddenly wrong. When one passage leaves the room at
+y = −3.4 m, the next one is spawned at y = +3.4 m.
+
+The fastest obstacle moves at 0.43 m/s, almost twice the robot's top speed, and
+below the 0.44 m/s cap the tests enforce.
 
 Implementation (`simulation/mixed_motion.py`): obstacle positions are closed-form
 functions of simulation time. A 50 Hz loop sends them to Gazebo with the
-`UserCommands` services (`set_pose_vector`, `create`, `remove`). Belt cylinders are
-spawned at the entry and removed at the exit, each under a new model name. The
-belts are prefilled at t = 0. Because motion depends only on simulation time,
+`UserCommands` services (`set_pose_vector`, `create`, `remove`). Belt and
+variable-speed cylinders are spawned at the entry and removed at the exit, each
+under a new model name. The belts and the variable-speed lane are prefilled at
+t = 0. Because motion depends only on simulation time,
 `--seed` is irrelevant and **`--start`** (the time at which the robot starts
 driving) selects the encounter. Two runs with the same `--start` meet identical
 obstacle motion, which is how controllers are paired.
@@ -140,15 +160,33 @@ rotate the path.
   uses the Joseph form.
 - The pose covariance is written into the `/odom` message.
 
-In this simulation the Gazebo IMU orientation is nearly perfect, so `imu` and
+In this simulation the Gazebo IMU orientation is the true orientation, so `imu` and
 `ekf` give almost the same pose. The `wheel` option shows what happens without the
-IMU. All reported results use `imu`.
+IMU. All main results use `imu`.
+
+**Optional IMU heading error** (`--imu-noise`, `dynamic_avoidance/imu_error.py`). A
+real IMU heading drifts. With this option `heading_odom` adds a seeded error to the
+IMU yaw before using it:
+
+```text
+error(t) = ∫ (b0 + b(t) + n(t)) dt + w(t)
+b0    residual gyro bias after start-up calibration   0.005 °/s
+b(t)  bias instability (random walk)                   0.0005 °/s/√s
+n(t)  angle random walk (gyro white noise)             0.015 °/s/√Hz
+w(t)  white noise on each heading reading              0.05 °
+```
+
+The figures are typical of a consumer MEMS gyro such as the ICM-20648 on the
+Burger's OpenCR board. Over a 90 s run the bias alone turns the heading by about
+0.45°. In the runs below the mean heading error rose from about 0.006° to 0.12°,
+and the position error against Gazebo stayed at 1.5–2.7 cm RMSE.
 
 ## 5. Layer 1: LiDAR obstacle tracking
 
 Code: `dynamic_avoidance/tracking.py` (segmentation, association, the constant-velocity
-track used by the baseline) and `dynamic_avoidance/imm.py` (circle fit and IMM,
-used by Layered). The ROS node is `dynamic_avoidance/trial.py`. It runs a 10 Hz
+track used by the baseline), `dynamic_avoidance/imm.py` (circle fit, and the IMM
+used by Layered) and `dynamic_avoidance/ctrv_ekf.py` (CTRV EKF, used by Layered with
+`--tracker ekf`). The ROS node is `dynamic_avoidance/trial.py`. It runs a 10 Hz
 timer and processes the newest scan (the Burger LiDAR delivers 360 beams at 5 Hz,
 range 0.12–3.5 m, σ = 1 cm).
 
@@ -211,7 +249,8 @@ start new tracks.
 - Each published track carries: position, velocity, 4×4 covariance at the scan
   stamp, radius, time since last seen, `process_noise` (the white-acceleration
   density the planner should use to grow its forecast) and, for IMM tracks, the
-  three mode probabilities.
+  three mode probabilities. EKF tracks are published in the same constant-velocity
+  form (see 5.5).
 
 ### 5.5 Motion models
 
@@ -221,28 +260,35 @@ start new tracks.
 F = [[I, dt·I], [0, I]]       Q = q·[[dt³/3·I, dt²/2·I], [dt²/2·I, dt·I]],  q = 0.10 m²/s³
 ```
 
-**IMM with three modes (Layered).** All modes share the state [x, y, vx, vy]:
+**IMM with three modes (Layered, default).** All modes share the state [x, y, vx, vy]:
 
 | Mode | Transition | Process noise | Fits |
 | --- | --- | --- | --- |
 | stationary | position held, velocity forced to 0 | position 0.02² m²/s · dt, velocity 1e-4 | paused stop-and-go, waiting walkers |
-| uniform | constant velocity | q = 0.01 m²/s³ | belts, the middle of harmonic and arc sweeps |
-| maneuver | constant velocity | q = 0.30 m²/s³ | starts, stops, turnarounds |
+| uniform | constant velocity | q = 0.003 m²/s³ | belts, the middle of harmonic and arc sweeps |
+| maneuver | constant velocity | q = 1.0 m²/s³ | starts, stops, turnarounds |
 
 Mode switching follows a continuous-time Markov chain. The rates per second (rows =
 from, columns = to) are:
 
 ```text
               stationary  uniform  maneuver
-stationary        –        0.10      0.30
-uniform          0.10       –        0.30
-maneuver         0.30      0.30       –
+stationary        –        0.10      0.60
+uniform          0.10       –        0.10
+maneuver         0.80      0.80       –
 ```
+
+A steady walker rarely starts to maneuver (0.10/s), so belts keep a tight forecast.
+A paused one often starts again (0.60/s), so its forecast widens while it waits. A
+maneuver ends quickly (0.80/s). These values, and the process noises above, were
+tuned offline against Gazebo truth on runs with 6 s belts: the forecast spread the
+planner receives should match the real forecast error for each motion type, with
+the 95 % ellipse still covering at least about 90 % of true positions up to 2 s
+ahead.
 
 For an interval dt, the switch probability is rate·dt, clipped to 0.45, with the
 remainder on the diagonal. The initial mode probabilities are [0.4, 0.3, 0.3], and
-the measurement noise is R = 0.03² I (the circle-fit centre is more precise than
-the centroid).
+the measurement noise is R = 0.04² I.
 
 Each scan runs the standard IMM cycle (Bar-Shalom, Li and Kirubarajan, ch. 11.6):
 1. **Mixing.** Predicted mode probabilities are c̄ⱼ = Σᵢ πᵢⱼ μᵢ. The mixing weights
@@ -260,6 +306,64 @@ The spread term in the combined covariance and the mode-weighted process noise
 are what make the planner more cautious around obstacles that may be changing
 their motion. Forecasts (`ImmTrack.forecast`) propagate each mode without further
 switching and moment-match the result.
+
+**CTRV extended Kalman filter (`--tracker ekf`, `dynamic_avoidance/ctrv_ekf.py`).**
+State s = [x, y, v, θ, ω]: position, speed along the heading, heading, turn rate.
+Prediction over dt follows a circular arc:
+
+```text
+x' = x + v/ω · (sin(θ + ω dt) − sin θ)
+y' = y + v/ω · (cos θ − cos(θ + ω dt))
+v' = v,   θ' = θ + ω dt,   ω' = ω
+```
+
+For |ω| < 1e-4 a second-order expansion in ω is used instead, so the model and its
+Jacobian stay continuous through ω = 0. The covariance is propagated with the
+analytic Jacobian, P' = F P Fᵀ + Q. Q comes from two white-noise inputs: a
+longitudinal acceleration with density 0.02 m²/s³ (acting on the along-heading
+position and on v) and a yaw acceleration with density 0.02 rad²/s³ (acting on θ
+and ω). The measurement is the circle-fit centre, z = [x, y], with R = 0.03² I, so
+the correction is the linear Kalman update (Joseph form). Speed may become
+negative. A harmonic sweep therefore passes through zero speed when it turns round,
+instead of flipping its heading by π.
+
+A new track has no heading. Its second measurement re-initialises v and θ from the
+displacement between the first two measurements (two-point start):
+v = |Δp|/Δt, θ = atan2(Δp), with variances 2R/Δt² and 2R/|Δp|². If the
+displacement is under 2 cm, the speed starts at 0 and the heading stays unknown
+(variance π²).
+
+The planner side (DWB critic and supervisor) still forecasts each track as constant
+velocity, with the covariance grown by q·t³/3. Each EKF track is therefore published
+in that form:
+
+```text
+state       [x, y, v cos θ, v sin θ]
+covariance  J P Jᵀ,  J = ∂state/∂s
+q           0.02 + 3/t³ · [ (v t²/2)² (ω² + σω²) + v² q_yaw t⁵/20 ],   t = 1.5 s
+```
+
+The extra term in q is the CTRV forecast spread that a constant-velocity forecast
+misses: the turning bias, the turn-rate uncertainty, and the yaw-acceleration noise.
+It is converted into the white-acceleration density that gives the same position
+variance at 1.5 s. Straight walkers therefore keep a tight forecast, and turning
+walkers get a wider one.
+
+The two noise densities were chosen by replaying the `/scan` and `/odom` of four
+runs on the earlier six-lane layout offline through the same tracker and scoring the forecast the planner
+would receive against Gazebo truth (mean over all moving obstacles):
+
+| Lead | IMM (earlier tuning) RMSE / mean σ / 95 % coverage | CTRV EKF RMSE / mean σ / 95 % coverage |
+| --- | --- | --- |
+| 0.5 s | 0.037 m / 0.068 m / 0.99 | 0.036 m / 0.060 m / 0.99 |
+| 1.0 s | 0.070 m / 0.140 m / 0.99 | 0.068 m / 0.124 m / 0.99 |
+| 2.0 s | 0.177 m / 0.333 m / 0.99 | 0.173 m / 0.299 m / 0.99 |
+
+With these densities the EKF forecast was about as accurate as the IMM's (in its
+earlier tuning) and slightly tighter. Its stop-and-go coverage at 1 s is 0.88 (moving) and 0.90 (paused),
+against 0.91 and 0.85 for the IMM. With the first guess (0.10 and 0.30) the EKF
+spread was about twice the IMM's at every lead, which would have made the planner
+much more cautious.
 
 ## 6. Layer 2: the local planner
 
@@ -379,7 +483,7 @@ differs as follows:
 | | Predictive (baseline) | Layered |
 | --- | --- | --- |
 | Obstacle centre | cluster centroid | circle fit |
-| Motion model | one constant-velocity KF, q = 0.10 | three-mode IMM, q = Σ μⱼ qⱼ |
+| Motion model | one constant-velocity KF, q = 0.10 | three-mode IMM, q = Σ μⱼ qⱼ (or CTRV EKF with `--tracker ekf`) |
 | Path weights | PathAlign 18, PathDist 26, GoalDist 20 | 6, 8, 24 |
 | Reversing | none (min v = 0) | down to −0.10 m/s, costed |
 | Near-term hard check | reject if gap < min(0.12, σ) for t in (0.05, 0.8] s | bounded-acceleration reachable set up to 1.0 s |
@@ -409,7 +513,7 @@ misses.
 | --- | --- |
 | `settings.json`, `controller.yaml`, `arena.sdf`, `burger.sdf` | Run arguments and the exact configuration used |
 | `trial/trial.csv` | 10 Hz: odometry pose and speed, command, nearest LiDAR return, moving-track counts, goal distance, supervisor decision |
-| `trial/tracks.csv` | Every published track per scan, with forecasts at 0, 0.5, 1, 1.5, 2, 3, 4 s, covariances, process noise and IMM mode probabilities |
+| `trial/tracks.csv` | Every published track per scan, with forecasts at 0, 0.5, 1, 1.5, 2, 3, 4 s, covariances, process noise, IMM mode probabilities (IMM runs) and turn rate (EKF runs) |
 | `trial/dynamics.csv` | The critic's diagnostic for each chosen command |
 | `trial/result.json` | Outcome, start time, elapsed time, odometry distance |
 | `truth.csv`, `obstacle_truth.csv` | Gazebo robot and obstacle poses (offline only) |
@@ -461,55 +565,104 @@ Generate `mixed_report.json` the same way with `bash project.sh report runs/<run
 
 ## 10. Results
 
-Paired runs, start times 4 s and 6 s, localization `imu`, code as in this
-repository. Gap is the smallest true footprint gap while driving: robot radius
-0.105 m plus obstacle radius 0.19 m subtracted from the centre distance, taken from
-Gazebo poses. For a collision it is the last logged gap before the referee fired.
+All runs use the eight-lane `mixed8` scenario and `imu` localization. Gap is the
+smallest true footprint gap while driving: the centre distance minus the robot
+radius (0.105 m) and the obstacle radius (0.19 m), from Gazebo poses. For a collision
+it is reported as contact.
+
+### 10.1 Main comparison: Predictive vs Layered (IMM)
 
 | Start | Controller | Outcome | Time (s) | Min true gap (m), obstacle, time | Max offset from route (m) | Reversing (s) | Supervisor takeovers (escape ticks) | Position RMSE vs Gazebo (m) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 4 s | Predictive | collision, harmonic lane 2 | 40.0 | −0.004, shm2, 40.0 s | 0.02 | 0 | – | 0.014 |
-| 4 s | Layered | goal | 80.7 | 0.179, shm2, 40.5 s | 0.02 | 1.8 | 1 (reverse 15, reverse-right 2) | 0.020 |
-| 6 s | Predictive | collision, harmonic lane 2 | 38.2 | 0.012, shm2, 38.1 s | 0.03 | 0 | – | 0.015 |
-| 6 s | Layered | goal | 78.7 | 0.193, shm2, 38.5 s | 0.04 | 1.7 | 1 (reverse 14, reverse-right 3) | 0.010 |
+| 4 s | Predictive | collision, belt 1 | 9.6 | contact, belt 1, 9.5 s | 0.00 | 0 | – | 0.009 |
+| 4 s | Layered (IMM) | goal | 83.4 | 0.144, tilted belt, 25.2 s | 0.13 | 2.0 | 3 (forward 41, reverse 18, forward-left 7, reverse-right 2) | 0.013 |
+| 6 s | Predictive | collision, belt 1 | 7.8 | contact, belt 1, 7.8 s | 0.01 | 0 | – | 0.005 |
+| 6 s | Layered (IMM) | goal | 97.5 | 0.143, harmonic sweep 2, 52.0 s | 0.14 | 5.1 | 7 (forward 55, reverse 47, forward-left 8, forward-right 4, reverse-right 2) | 0.047 |
 
-Times are from the robot's start to the end of the run. Supervisor escape ticks
-count 20 Hz ticks with that escape in control.
+Times are from the robot's start to the end of the run. Escape ticks count 20 Hz
+ticks with that escape in control.
 
-**What happens** (from `trial.csv`). Both pairs meet the same situation. The
-robot crosses the belts and the first harmonic lane at full speed. It then reaches
-the second harmonic lane (x = 7.8 m) while that obstacle sweeps toward the route at
-up to 0.42 m/s.
-- **Predictive** keeps driving and the sweep reaches it at x ≈ 7.6 m.
-- **Layered** also drives at 0.22 m/s up to x ≈ 7.7 m. There DWB commands a stop,
-  but the supervisor forecasts that even stopping leaves a negative gap
-  (−0.16 m) within 1.5 s. It takes over and reverses at −0.22 m/s, mostly
-  straight, briefly turning right, for about 1.7 s, back to x ≈ 7.3 m. The
-  smallest true gap during this escape is 0.18–0.19 m. It hands control back when
-  the planner's command is forecast clear by 6 cm. DWB waits about 1.5 s for the
-  sweep to pass, then crosses behind it.
+**Why Predictive fails.** Both collisions happen at the first conveyor belt
+(x = 1.2 m), before the robot has covered 1.1 m.
+1. Predictive crosses behind the previous belt person at 0.22 m/s. The next person,
+   released 6 s later, is then about 1.1 m below the route, walking toward it at
+   0.42 m/s.
+2. The planner now rejects every forward trajectory, because each one meets the
+   forecast of that person. It stops at x = 1.02 m (4 s) or 0.94 m (6 s), already
+   inside the strip the belt's cylinders sweep (x = 0.905–1.495 m).
+3. With a minimum velocity of 0 it cannot back out, and nothing checks whether
+   standing still is safe. It waits about 2 s while the gap closes, until contact.
 
-There are no further takeovers on the rest of the route.
+The tracker followed the approaching person the whole time, so perception was not
+the cause. The failure is in the decision: once stopped inside the strip, stopping
+is the only action left, and it ends in contact.
+
+**How Layered handles the same moments.** Layered meets the same person at the same
+time, and its planner also stops (x = 1.14 m and 1.07 m). The supervisor rolls out
+the stop command against the IMM forecasts, finds a negative gap (−0.29 m at 4 s,
+−0.16 m at 6 s), and reverses at 0.22 m/s for about 1.8 s to x ≈ 0.7 m. The
+smallest true gap there is 0.21–0.22 m. It hands back once the planner's command is
+forecast clear by 6 cm, and the robot crosses behind the person.
+
+At 4 s this is followed by two short takeovers at the belts and a smooth run to the
+goal. At 6 s the robot gets out of phase with the second belt (x ≈ 3.0 m) and then
+meets the next lanes at awkward moments, with takeovers at x ≈ 3.0, 4.5, 6.7 and
+8.1 m. It waits longer (about 19 s stopped in total against 11 s) and arrives
+14 s later.
 
 **IMM mode probabilities** (Layered, mean over scans in which the track was
 observed, start 4 s / 6 s):
 
 | True motion | Stationary | Uniform | Maneuver | Scans |
 | --- | --- | --- | --- | --- |
-| Belt | 0.01 / 0.01 | 0.91 / 0.91 | 0.08 / 0.08 | 370 / 362 |
-| Harmonic | 0.12 / 0.12 | 0.82 / 0.81 | 0.07 / 0.07 | 348 / 350 |
-| Arc | 0.12 / 0.11 | 0.82 / 0.82 | 0.07 / 0.07 | 208 / 207 |
-| Stop-and-go, moving | 0.06 / 0.06 | 0.76 / 0.76 | 0.17 / 0.17 | 101 / 100 |
-| Stop-and-go, paused | 0.81 / 0.81 | 0.13 / 0.13 | 0.05 / 0.05 | 60 / 60 |
+| Belt | 0.02 / 0.02 | 0.96 / 0.96 | 0.02 / 0.02 | 898 / 1113 |
+| Harmonic | 0.12 / 0.11 | 0.86 / 0.87 | 0.02 / 0.02 | 334 / 405 |
+| Arc | 0.10 / 0.10 | 0.88 / 0.88 | 0.02 / 0.02 | 307 / 390 |
+| Stop-and-go, moving | 0.07 / 0.07 | 0.88 / 0.88 | 0.05 / 0.05 | 90 / 102 |
+| Stop-and-go, paused | 0.80 / 0.79 | 0.15 / 0.16 | 0.05 / 0.05 | 55 / 67 |
+| Variable speed | 0.06 / 0.04 | 0.91 / 0.94 | 0.02 / 0.02 | 94 / 109 |
 
-The paused walker is recognised as stationary, and the stop-and-go walker carries
-the most maneuver probability while moving (it starts and stops every few
-seconds). Smooth sweeps are mostly labelled uniform.
+The paused walker is recognised as stationary about 80 % of the time. The smooth
+motions are labelled uniform; the retuned maneuver mode (q = 1.0) is rarely
+needed.
 
-The per-run files are in [`results/`](results/): `metrics.json`,
-`mixed_report.json`, `trial/result.json`, `settings.json`, and a `replay.html`
-page for each run, with [`results/replay_index.html`](results/replay_index.html)
-as the index. The full logs and bags stay in the local `runs/` folder (not in git).
+### 10.2 Supplementary: EKF tracker and IMU heading error
+
+The same two start times with `--tracker ekf`, and with `--imu-noise` for both
+trackers. The four `--imu-noise` runs ran at the same time on one machine.
+
+| Start | Tracker | IMU | Outcome | Time (s) | Min true clearance (cm) | Takeovers | Stopped (s) | Position RMSE (m) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 s | IMM (main run) | ideal | goal | 83.4 | 14.5 | 3 | 11 | 0.013 |
+| 4 s | EKF | ideal | goal | 81.8 | 15.8 | 3 | 9 | 0.025 |
+| 4 s | EKF | heading error | goal | 99.7 | 15.0 | 7 | 20 | 0.018 |
+| 4 s | IMM | heading error | goal | 99.9 | 12.2 | 8 | 21 | 0.027 |
+| 6 s | IMM (main run) | ideal | goal | 97.5 | 14.3 | 7 | 19 | 0.047 |
+| 6 s | EKF | ideal | goal | 79.9 | 16.4 | 3 | 8 | 0.028 |
+| 6 s | EKF | heading error | goal | 97.7 | 16.8 | 7 | 18 | 0.015 |
+| 6 s | IMM | heading error | goal | 97.8 | 14.3 | 7 | 19 | 0.020 |
+
+All runs reach the goal. In every run the first takeovers are at the belts
+(x ≈ 1.1–1.3 m and 2.9–3.0 m). What follows depends on whether the
+robot gets across the second belt (x ≈ 3.0 m) before the next person:
+- if it does, it reaches the goal in about 80–83 s with three takeovers;
+- if it does not, it meets the following lanes at awkward moments (takeovers near
+  x ≈ 4.5, 6.4, 8.0 and 10.3 m) and needs about 98–100 s.
+
+The heading error itself is small: the mean heading error is about 0.12° and the
+position error stays under 3 cm. Small changes in pose or timing are enough to tip
+the robot into either outcome, and the IMM main run at 6 s took the slow branch
+without any heading error. With two runs per case, the data does not show whether
+the heading error or ordinary run-to-run variation (here also a busy machine)
+caused the slower runs.
+
+The per-run files are in [`results/`](results/) (main comparison) and
+[`results/supplementary/`](results/supplementary/): `metrics.json`,
+`mixed_report.json`, `trial/result.json`, `settings.json` and a `replay.html` page
+for each run, with a `replay_index.html` in each folder. The IMM main runs were
+recorded before the `--tracker` option existed, so their folders are named
+`layered-imu-…`. The full logs and bags stay in the local `runs/` folder (not in
+git).
 
 ## 11. Code map
 
@@ -520,10 +673,12 @@ as the index. The full logs and bags stay in the local `runs/` folder (not in gi
 | `planner.py` | Starts `dynamic_avoidance.trial` |
 | `dynamic_avoidance/trial.py` | Tracker node: scan → tracks, publishes `/crowd/tracks`, sends the FollowPath goal, writes CSVs |
 | `dynamic_avoidance/tracking.py` | Segmentation, wall filter, Mahalanobis/Hungarian association, CV Kalman track, motion label |
-| `dynamic_avoidance/imm.py` | Circle-fit centres and the three-mode IMM track |
+| `dynamic_avoidance/imm.py` | Circle-fit centres and the three-mode IMM track (Layered default) |
+| `dynamic_avoidance/ctrv_ekf.py` | CTRV extended Kalman filter track (`--tracker ekf`) |
 | `dynamic_avoidance/supervisor.py` | Layer 3 safety supervisor |
 | `dynamic_avoidance/heading_odom.py` | `/odom` from wheel + IMU heading or the EKF |
 | `dynamic_avoidance/wheel_travel.py`, `pose_ekf.py` | The two corrected-odometry algorithms |
+| `dynamic_avoidance/imu_error.py` | Optional MEMS-like IMU heading error (`--imu-noise`) |
 | `nav2/controller.yaml` | Nav2 controller server: `Predictive` and `Layered` DWB configurations, costmap, checkers |
 | `nav2/crowd_dwb/` | C++ DWB critic plugin and the `Track`, `TrackArray`, `TrajectoryCheck` messages |
 | `simulation/environment.launch.py` | Gazebo, robot, bridge, localization, Nav2, supervisor, referee |
@@ -536,17 +691,27 @@ as the index. The full logs and bags stay in the local `runs/` folder (not in gi
 
 ## 12. Known limitations
 
-- **Small sample.** The comparison uses two start times, one run each. ROS timing
-  makes repeated runs differ slightly.
-- **Waiting, not detouring.** The Layered robot stays within a few centimetres of
-  the centreline in these runs (0.15 m at most in earlier sweeps). It avoids collisions by waiting and by short supervisor reverse
-  escapes, not by driving around obstacles.
+- **Small sample.** Two start times, one main run each. ROS timing makes repeated
+  runs differ, and on this scenario it decides whether the robot gets across the
+  second belt in time, which changes the run time by up to 20 s.
+- **Waiting, not detouring.** The Layered robot stays within 0.15 m of the
+  centreline. It avoids collisions by waiting and by short supervisor escapes,
+  not by driving around obstacles.
+- **Fast obstacles.** The supervisor's reverse escape assumes obstacles slower than
+  about 0.45 m/s. With transverse sweeps of up to 1.3 m/s (about six times the
+  robot's speed) Layered also collided in a separate test: no escape kept a
+  positive forecast gap.
 - **IMM labels.** The IMM separates paused from moving obstacles well. Smooth
-  reversals and the arc are mostly labelled *uniform*: they change velocity slowly
-  enough that the uniform mode explains each scan. The maneuver mode rises at
-  starts, stops and turnarounds.
+  reversals, the arcs and the variable-speed walker are mostly labelled *uniform*:
+  they change velocity slowly enough that the uniform mode explains each scan.
+- **The EKF's turn is not used for the forecast mean.** The critic and the
+  supervisor extrapolate every track in a straight line. The EKF's turn rate only
+  widens the forecast (through q). On this scenario the arc lanes turn at about
+  0.09 rad/s, so the straight-line mean is off by only about 7 cm after 2 s. A
+  tighter arc would need the turn passed through `/crowd/tracks` and used in the
+  C++ forecast.
 - **The supervisor uses the same forecasts as the planner.** It protects against
   the planner's choices, not against a wrong track.
-- **Sensors.** The Gazebo IMU is nearly ideal, and the LiDAR is the stock 5 Hz
-  model. Obstacles are kinematic cylinders moved by pose commands, not simulated
+- **Sensors.** The Gazebo IMU orientation is exact unless `--imu-noise` is used,
+  and the LiDAR is the stock 5 Hz model. Obstacles are kinematic cylinders moved by pose commands, not simulated
   people.

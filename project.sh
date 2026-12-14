@@ -4,7 +4,7 @@ set -eo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 # check   dependencies only
 # test    build, then the Python and C++ unit tests
-# run     one mixed6 trial (options: see python3 -m evaluation.run --help)
+# run     one mixed8 trial (options: see python3 -m evaluation.run --help)
 # report  mixed_report.json for run folders
 # replay  HTML replays for run folders
 action=${1:-run}

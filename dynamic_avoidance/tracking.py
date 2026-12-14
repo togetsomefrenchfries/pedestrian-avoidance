@@ -1,4 +1,4 @@
-"""Scan segmentation and constant-velocity Kalman tracks in odom."""
+"""Scan segmentation and obstacle tracks in odom (CV Kalman; IMM and CTRV EKF plug in)."""
 from collections import deque
 from dataclasses import dataclass, field
 import numpy as np
@@ -20,6 +20,7 @@ POSITION_NOISE_VARIANCE = 0.04**2
 WHITE_ACCELERATION = 0.10  # m²/s³, constant-velocity tracks
 # 99% chi-square gate for a two-dimensional position innovation.
 ASSOCIATION_GATE_D2 = 9.210340371976184
+MODELS = ('cv', 'imm', 'ekf')
 
 
 def association_costs(tracks, positions):
@@ -153,8 +154,10 @@ class Track:
 class Tracker:
     def __init__(self, model='cv'):
         """model 'cv': one constant-velocity filter on the cluster mean (default).
-        model 'imm': three-mode IMM on circle-fit centres (dynamic_avoidance.imm)."""
-        if model not in ('cv', 'imm'):
+        model 'imm': three-mode IMM on circle-fit centres (dynamic_avoidance.imm).
+        model 'ekf': CTRV extended Kalman filter on circle-fit centres
+        (dynamic_avoidance.ctrv_ekf)."""
+        if model not in MODELS:
             raise ValueError(f'unknown track model {model}')
         self.model = model
         self.tracks = []
@@ -162,7 +165,7 @@ class Tracker:
         self.next_identifier = 1
 
     def measure(self, points, sensor):
-        if self.model == 'imm' and sensor is not None:
+        if self.model in ('imm', 'ekf') and sensor is not None:
             from .imm import circle_center
             return circle_center(points, sensor)
         diameter = np.linalg.norm(np.ptp(points, axis=0))
@@ -172,6 +175,9 @@ class Tracker:
         if self.model == 'imm':
             from .imm import ImmTrack
             track = ImmTrack(np.r_[position, 0., 0.], stamp, radius, self.next_identifier)
+        elif self.model == 'ekf':
+            from .ctrv_ekf import EkfTrack
+            track = EkfTrack(np.r_[position, 0., 0.], stamp, radius, self.next_identifier)
         else:
             track = Track(np.r_[position, 0., 0.], stamp, radius, self.next_identifier)
         self.next_identifier += 1

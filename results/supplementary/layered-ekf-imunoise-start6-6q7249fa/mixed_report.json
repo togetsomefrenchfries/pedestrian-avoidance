@@ -1,0 +1,19 @@
+{
+  "run": "layered-ekf-imunoise-start6-6q7249fa",
+  "outcome": "goal",
+  "elapsed_s": 97.7,
+  "min_gap_m": 0.167,
+  "min_gap_obstacle": "crowd_obstacle_belt1_2",
+  "min_gap_at_s": 14.2,
+  "max_offset_m": 0.06,
+  "reversing_s": 7.1,
+  "takeovers": 7,
+  "escape_ticks": {
+    "reverse-right": 10,
+    "reverse": 57,
+    "forward-left": 9,
+    "forward": 50,
+    "reverse-left": 3
+  },
+  "imm": {}
+}

@@ -1,4 +1,4 @@
-"""Summarize mixed6 straight-route runs from logs and Gazebo truth.
+"""Summarize mixed-scenario straight-route runs from logs and Gazebo truth.
 
 For each run folder: outcome, time, the smallest true footprint gap while the
 trial was active (obstacle_truth.csv, robot radius 0.105 m), how far the
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-KINDS = ('belt', 'shm', 'arc', 'stop_go')
+KINDS = ('belt', 'shm', 'arc', 'stop_go', 'vary')
 
 
 def kind_of(name):

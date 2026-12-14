@@ -1,6 +1,6 @@
-"""Run one mixed6 trial: Gazebo, Nav2, the tracker/planner and the recorders.
+"""Run one mixed8 trial: Gazebo, Nav2, the tracker/planner and the recorders.
 
-    python3 -m evaluation.run --controller layered --start 6 [--localization imu] [--gui]
+    python3 -m evaluation.run --controller layered --start 6 [--tracker imm|ekf] [--localization imu] [--imu-noise] [--gui]
 
 Each run gets a fresh folder under runs/ with the world, the effective
 controller YAML, logs, a ROS bag, the planner CSVs, Gazebo truth for offline
@@ -112,23 +112,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--controller', choices=CONTROLLERS, default='layered',
-                        help='layered: IMM tracks, path-soft DWB and the safety supervisor. '
+                        help='layered: IMM or EKF tracks, path-soft DWB and the safety supervisor. '
                              'predictive: single-model Kalman tracks and the predictive DWB critic.')
     parser.add_argument('--start', type=float, default=6.,
                         help='Simulation time at which the robot starts, in (0, 60] s.')
     parser.add_argument('--localization', choices=('wheel', 'imu', 'ekf'), default='imu',
                         help='wheel: DiffDrive odometry. imu: wheel travel along the IMU heading. '
                              'ekf: wheel increments and IMU yaw fused in an EKF.')
+    parser.add_argument('--tracker', choices=('imm', 'ekf'), default='imm',
+                        help='Layered obstacle filter. imm: three-mode IMM (default). '
+                             'ekf: CTRV extended Kalman filter. Predictive always uses one CV Kalman filter.')
+    parser.add_argument('--imu-noise', action='store_true',
+                        help='Add a small realistic drift and noise to the IMU heading '
+                             '(dynamic_avoidance.imu_error). Needs --localization imu or ekf.')
     parser.add_argument('--gui', action='store_true')
     parser.add_argument('--domain', type=int, default=87, help='ROS domain for this run.')
     args = parser.parse_args()
     if not 0 < args.start <= 60:
         parser.error('--start must be in (0, 60] s')
+    if args.imu_noise and args.localization == 'wheel':
+        parser.error('--imu-noise needs --localization imu or ekf')
     runs = ROOT / 'runs'
     runs.mkdir(exist_ok=True)
-    folder = Path(mkdtemp(prefix=f'{args.controller}-{args.localization}-start{args.start:g}-', dir=runs))
+    layered = args.controller == 'layered'
+    tracker = args.tracker if layered else 'cv'
+    name = f'{args.controller}-{tracker}' if layered else args.controller
+    localization = args.localization + ('noise' if args.imu_noise else '')
+    folder = Path(mkdtemp(prefix=f'{name}-{localization}-start{args.start:g}-', dir=runs))
     print(folder, flush=True)
-    (folder / 'settings.json').write_text(json.dumps({**vars(args), 'scenario': 'mixed6'}, indent=2))
+    settings = {**vars(args), 'tracker': tracker, 'scenario': 'mixed8'}
+    (folder / 'settings.json').write_text(json.dumps(settings, indent=2))
     os.environ['GZ_PARTITION'] = 'run_' + folder.name
     env = dict(os.environ, ROS_DOMAIN_ID=str(args.domain))
     for key in ('ROS_LOG_DIR', 'ROS_HOME', 'GZ_HOMEDIR'):
@@ -139,11 +152,11 @@ def main():
     write_world(folder / 'arena.sdf')
     configure_controller(folder / 'controller.yaml')
     robot = write_robot_model(folder / 'burger.sdf')
-    layered = args.controller == 'layered'
     launch = ['ros2', 'launch', str(ROOT / 'simulation/environment.launch.py'),
               f'controller_file:={folder / "controller.yaml"}', f'run_dir:={folder}',
               f'gui:={str(args.gui).lower()}', f'robot_sdf:={robot}',
-              f'localization:={args.localization}', f'supervisor:={str(layered).lower()}']
+              f'localization:={args.localization}', f'supervisor:={str(layered).lower()}',
+              f'imu_noise:={str(args.imu_noise).lower()}']
     topics = list(BAG_TOPICS)
     if layered:
         topics += ['/cmd_vel_nav', '/crowd/supervisor']
@@ -157,7 +170,8 @@ def main():
             with background(bag, env, folder / 'bag.log'), \
                     background(launch, env, folder / 'environment.log'):
                 subprocess.run([sys.executable, 'planner.py', '--mode', args.controller,
-                                '--start-at', str(args.start), '--output', str(folder / 'trial')],
+                                '--start-at', str(args.start), '--output', str(folder / 'trial'),
+                                '--tracker', tracker],
                                cwd=ROOT, env=env, timeout=900, check=False)
         finally:
             observer.unsubscribe('/world/crowd/dynamic_pose/info')

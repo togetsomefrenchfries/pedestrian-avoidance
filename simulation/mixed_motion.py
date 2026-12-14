@@ -1,21 +1,40 @@
-"""Deterministic six-lane scenario; no robot or tracker state is consumed."""
+"""Deterministic eight-lane scenario; no robot or tracker state is consumed."""
 import math
 import xml.etree.ElementTree as ET
 
 ROBOT_MAX_SPEED = 0.22
 SPEED_LIMIT = 0.44  # Independent obstacle cap, strictly below 0.45 m/s.
 BELT_SPEED = 0.42
-BELT_INTERVAL = 12.0
+BELT_INTERVAL = 6.0  # one new person per belt every 6 s, 2.52 m apart
 BELT_EDGE_Y = 3.4  # 0.09 m cylinder-to-wall clearance at the inner wall y=3.68.
-# Entire original six-lane layout translated 1 m toward the robot start.
-LANE_CENTERS_X = (1.2, 3.4, 5.6, 7.8, 10.0, 12.2)
-BELT_LANES = ((LANE_CENTERS_X[0], 0., 0.), (LANE_CENTERS_X[1], math.radians(10), 6.))
+# Eight lanes 1.8 m apart between the start (x = 0) and the goal (x = 15):
+# belt, tilted belt, two harmonic sweeps, arc, mirrored faster arc,
+# stop-and-go, and a smoothly fast-slow-fast walker.
+LANE_CENTERS_X = (1.2, 3.0, 4.8, 6.6, 8.4, 10.2, 12.0, 13.8)
+# Belt 2 births are offset by half an interval from belt 1.
+BELT_LANES = ((LANE_CENTERS_X[0], 0., 0.), (LANE_CENTERS_X[1], math.radians(10), BELT_INTERVAL / 2))
 AMPLITUDE = 1.8
 ARC_SPAN = math.pi / 4
 ARC_RADIUS = 2 * AMPLITUDE / ARC_SPAN
 ARC_SPEED = .40
+# The second arc bends the other way (its ends lean toward the goal) and is
+# a little faster.
+ARC2_SPEED = .43
 STOP_GO_SPEED = .40
 STOP_DWELL = 3.0
+# Variable-speed walker: one-way passages from y = +3.4 to y = -3.4, one person
+# at a time. Speed v(age) = mean + swing * cos(2 pi age / duration): fast at
+# entry, slowest (0.10 m/s) when crossing the route at y = 0, fast again at
+# exit. Acceleration is smooth (at most 0.038 m/s^2); the walker never stops.
+VARY_MEAN_SPEED = .26
+VARY_SWING = .16
+VARY_DURATION = 2 * BELT_EDGE_Y / VARY_MEAN_SPEED
+
+
+def vary_offset(age):
+    """Distance travelled `age` seconds into a variable-speed passage."""
+    return (VARY_MEAN_SPEED * age
+            + VARY_SWING * VARY_DURATION / (2 * math.pi) * math.sin(2 * math.pi * age / VARY_DURATION))
 
 
 def positions(seconds):
@@ -29,7 +48,8 @@ def positions(seconds):
         length = 2 * BELT_EDGE_Y / math.cos(tilt)
         duration = length / BELT_SPEED
         latest = math.floor((seconds - phase) / BELT_INTERVAL)
-        for generation in (latest - 1, latest):
+        # Every passage born within the last `duration` seconds is still on the belt.
+        for generation in range(latest - math.ceil(duration / BELT_INTERVAL), latest + 1):
             age = seconds - (phase + generation * BELT_INTERVAL)
             if 0 <= age < duration:
                 offset = -length / 2 + BELT_SPEED * age
@@ -57,7 +77,15 @@ def positions(seconds):
         y = STOP_GO_SPEED * (phase - move - STOP_DWELL)
     else:
         y = AMPLITUDE
-    result['crowd_obstacle_stop_go'] = (LANE_CENTERS_X[5], direction * y)
+    result['crowd_obstacle_stop_go'] = (LANE_CENTERS_X[6], direction * y)
+    # Mirrored arc: same 3.6 m arc length, ends bent toward +x, own phase.
+    angle = ARC_SPAN / 2 * math.sin(ARC2_SPEED / AMPLITUDE * seconds + 2.6)
+    result['crowd_obstacle_arc2'] = (
+        LANE_CENTERS_X[5] - ARC_RADIUS * (math.cos(angle) - 1), ARC_RADIUS * math.sin(angle))
+    # Variable-speed walker; a new passage starts as the previous one leaves.
+    generation = math.floor(seconds / VARY_DURATION)
+    age = seconds - generation * VARY_DURATION
+    result[f'crowd_obstacle_vary_{generation}'] = (LANE_CENTERS_X[7], BELT_EDGE_Y - vary_offset(age))
     return result
 
 
@@ -70,7 +98,9 @@ def add_model(parent, name, xy):
     element(model, 'pose', f'{xy[0]} {xy[1]} 0.32 0 0 0')
     link = element(model, 'link', name='body')
     color = (0 if 'belt1' in name else 1 if 'belt2' in name else
-             2 if 'shm1' in name else 3 if 'shm2' in name else 4 if 'arc' in name else 5)
+             2 if 'shm1' in name else 3 if 'shm2' in name else
+             6 if 'arc2' in name else 4 if 'arc' in name else
+             7 if 'vary' in name else 5)
     body(link, 'cylinder', {'radius': '0.19', 'length': '0.60'}, OBSTACLE_COLORS[color])
     return model
 

@@ -3,6 +3,8 @@
 mode 'imu': integrate signed wheel travel along the IMU heading.
 mode 'ekf': fuse wheel increments and IMU yaw in a planar [x, y, yaw] EKF.
 The plain wheel odometry needs no node: the launch file leaves /odom as is.
+With imu_noise:=true a small realistic heading error is added to the IMU yaw
+first (dynamic_avoidance.imu_error); Gazebo's own IMU orientation is exact.
 """
 import math
 
@@ -16,6 +18,7 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Imu
 from tf2_ros import TransformBroadcaster
 
+from .imu_error import HeadingError
 from .wheel_travel import WheelTravel
 from .pose_ekf import PoseEKF
 
@@ -32,6 +35,11 @@ class HeadingOdom(Node):
             raise ValueError("mode must be 'imu' or 'ekf'")
         self.ekf = PoseEKF() if mode == 'ekf' else None
         self.travel = WheelTravel() if mode == 'imu' else None
+        noisy = self.declare_parameter('imu_noise', False).value
+        seed = self.declare_parameter('imu_noise_seed', 1).value
+        self.heading_error = HeadingError(seed) if noisy else None
+        if noisy:
+            self.get_logger().info(f'IMU heading error model on (seed {seed})')
         self.get_logger().info('Wheel + IMU pose EKF' if mode == 'ekf' else 'Wheel travel along IMU heading')
         self.last_stamp = -1
         self.publisher = self.create_publisher(Odometry, '/odom', 10)
@@ -52,11 +60,16 @@ class HeadingOdom(Node):
         pose = msg.pose.pose
         p = pose.position
         h = yaw(q)
+        variance = imu.orientation_covariance[8]
+        if self.heading_error is not None:
+            h += self.heading_error(stamp * 1e-9)
+            h = math.atan2(math.sin(h), math.cos(h))
+            variance += self.heading_error.variance
         wheel = (p.x, p.y, yaw(pose.orientation))
         if self.ekf is None:
             p.x, p.y = self.travel.update(*wheel, h)
         else:
-            p.x, p.y, h = self.ekf.update(stamp, wheel, h, imu.orientation_covariance[8])
+            p.x, p.y, h = self.ekf.update(stamp, wheel, h, variance)
             self.ekf.write_covariance(msg.pose.covariance)
         pose.orientation.x = pose.orientation.y = 0.
         pose.orientation.z, pose.orientation.w = math.sin(h/2), math.cos(h/2)

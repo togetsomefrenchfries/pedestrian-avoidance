@@ -1,0 +1,56 @@
+{
+  "run": "layered-imu-start6-wvlejc53",
+  "outcome": "goal",
+  "elapsed_s": 97.5,
+  "min_gap_m": 0.143,
+  "min_gap_obstacle": "crowd_obstacle_shm2",
+  "min_gap_at_s": 52.0,
+  "max_offset_m": 0.14,
+  "reversing_s": 5.1,
+  "takeovers": 7,
+  "escape_ticks": {
+    "reverse-right": 2,
+    "reverse": 47,
+    "forward-left": 8,
+    "forward": 55,
+    "forward-right": 4
+  },
+  "imm": {
+    "arc": {
+      "stationary": 0.1,
+      "uniform": 0.88,
+      "maneuver": 0.02,
+      "scans": 390
+    },
+    "belt": {
+      "stationary": 0.02,
+      "uniform": 0.96,
+      "maneuver": 0.02,
+      "scans": 1113
+    },
+    "shm": {
+      "stationary": 0.11,
+      "uniform": 0.87,
+      "maneuver": 0.02,
+      "scans": 405
+    },
+    "stop_go moving": {
+      "stationary": 0.07,
+      "uniform": 0.88,
+      "maneuver": 0.05,
+      "scans": 102
+    },
+    "stop_go paused": {
+      "stationary": 0.79,
+      "uniform": 0.16,
+      "maneuver": 0.05,
+      "scans": 67
+    },
+    "vary": {
+      "stationary": 0.04,
+      "uniform": 0.94,
+      "maneuver": 0.02,
+      "scans": 109
+    }
+  }
+}

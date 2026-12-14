@@ -26,16 +26,24 @@ import numpy as np
 from .tracking import SWEEP_HISTORY_S, Track
 
 MODES = ('stationary', 'uniform', 'maneuver')
+# Tuned offline with evaluation.track_eval against Gazebo truth on the
+# six-lane runs with 6 s belts: the forecast spread the planner receives should
+# match the real forecast error per motion type, with the 95 % ellipse still
+# covering at least ~90 % of true positions up to 2 s ahead.
+#
 # White-acceleration spectral density per mode, m²/s³. Stationary keeps a
 # small value so an object that starts walking is not forecast as fixed.
-MODE_PROCESS_NOISE = np.array([0.002, 0.01, 0.30])
+MODE_PROCESS_NOISE = np.array([0.002, 0.003, 1.0])
 STATIONARY_POSITION_DRIFT = 0.02**2  # m²/s
-# Mode switching rates per second; row = from, column = to.
-SWITCH_RATE = np.array([[0.0, 0.10, 0.30],
-                        [0.10, 0.0, 0.30],
-                        [0.30, 0.30, 0.0]])
+# Mode switching rates per second; row = from, column = to. A steady walker
+# rarely starts to maneuver (0.10/s), so belts keep a tight forecast; a
+# paused one often starts again (0.60/s), so its forecast widens while it
+# waits; a maneuver ends quickly (0.80/s).
+SWITCH_RATE = np.array([[0.0, 0.10, 0.60],
+                        [0.10, 0.0, 0.10],
+                        [0.80, 0.80, 0.0]])
 INITIAL_MODE_PROBABILITY = np.array([0.4, 0.3, 0.3])
-MEASUREMENT_VARIANCE = 0.03**2
+MEASUREMENT_VARIANCE = 0.04**2
 PEDESTRIAN_RADIUS_M = 0.19
 MIN_PROBABILITY = 1e-4
 

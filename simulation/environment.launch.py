@@ -40,6 +40,8 @@ def generate_launch_description():
                               description='Route Nav2 commands through the layer-3 safety supervisor.'),
         DeclareLaunchArgument('localization', default_value='imu', choices=['wheel', 'imu', 'ekf'],
                               description='wheel odometry, wheel + IMU heading, or wheel/IMU EKF.'),
+        DeclareLaunchArgument('imu_noise', default_value='false', choices=['false', 'true'],
+                              description='Add a small realistic drift and noise to the IMU heading.'),
         DeclareLaunchArgument('robot_sdf', default_value=str(
             turtlebot / 'models' / 'turtlebot3_burger' / 'model.sdf')),
         DeclareLaunchArgument('controller_file', default_value=str(root / 'nav2/controller.yaml')),
@@ -70,7 +72,8 @@ def generate_launch_description():
                  arguments=['--ros-args', '-p', f'config_file:={bridge}']),
         ]),
         ExecuteProcess(cmd=['python3', '-m', 'dynamic_avoidance.heading_odom',
-                            '--ros-args', '-p', ['mode:=', localization]],
+                            '--ros-args', '-p', ['mode:=', localization],
+                            '-p', ['imu_noise:=', LaunchConfiguration('imu_noise')]],
                        cwd=str(root), output='screen', condition=imu_odom),
         Node(package='ros_gz_bridge', executable='parameter_bridge',
              arguments=['/scenario/landmark_contacts@ros_gz_interfaces/msg/Contacts[gz.msgs.Contacts']),

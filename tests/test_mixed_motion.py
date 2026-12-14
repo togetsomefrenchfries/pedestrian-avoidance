@@ -41,7 +41,7 @@ class MixedMotionTests(unittest.TestCase):
         previous = positions(0.)
         for seconds in np.arange(dt, 180., dt):
             current = positions(seconds)
-            self.assertTrue(6 <= len(current) <= 8)
+            self.assertTrue(11 <= len(current) <= 12)
             for name, xy in current.items():
                 self.assertTrue(1. <= xy[0] <= 14.)
                 self.assertLessEqual(abs(xy[1]), BELT_EDGE_Y + 1e-9)
@@ -51,7 +51,7 @@ class MixedMotionTests(unittest.TestCase):
                     self.assertLessEqual(speed, SPEED_LIMIT + 1e-9, name)
             previous = current
 
-    def test_belts_spawn_every_twelve_seconds_without_reusing_identity(self):
+    def test_belts_spawn_every_six_seconds_without_reusing_identity(self):
         for generation in range(5):
             stamp = generation * BELT_INTERVAL
             for belt, (x, tilt, phase) in enumerate(BELT_LANES):
@@ -68,8 +68,37 @@ class MixedMotionTests(unittest.TestCase):
 
     def test_arc_length_and_centerline_stop(self):
         self.assertAlmostEqual(ARC_RADIUS * ARC_SPAN, 3.6)
-        self.assertEqual(positions(4.5)['crowd_obstacle_stop_go'], (12.2, 0.))
-        self.assertEqual(positions(7.49)['crowd_obstacle_stop_go'], (12.2, 0.))
+        self.assertEqual(positions(4.5)['crowd_obstacle_stop_go'], (12.0, 0.))
+        self.assertEqual(positions(7.49)['crowd_obstacle_stop_go'], (12.0, 0.))
+
+    def test_mirrored_arc_bends_toward_goal_and_is_faster(self):
+        from simulation.mixed_motion import ARC2_SPEED, ARC_SPEED, LANE_CENTERS_X
+        first = [positions(t)['crowd_obstacle_arc'] for t in np.arange(0., 60., .05)]
+        second = [positions(t)['crowd_obstacle_arc2'] for t in np.arange(0., 60., .05)]
+        self.assertLessEqual(max(x for x, _ in first), LANE_CENTERS_X[4] + 1e-9)
+        self.assertGreaterEqual(min(x for x, _ in second), LANE_CENTERS_X[5] - 1e-9)
+        self.assertAlmostEqual(max(x for x, _ in second) - LANE_CENTERS_X[5],
+                               ARC_RADIUS * (1 - math.cos(ARC_SPAN / 2)), delta=.01)
+        self.assertGreater(ARC2_SPEED, ARC_SPEED)
+        self.assertLess(ARC2_SPEED, SPEED_LIMIT)
+
+    def test_variable_speed_walker_is_fast_slow_fast_and_never_stops(self):
+        from simulation.mixed_motion import (LANE_CENTERS_X, VARY_DURATION, VARY_MEAN_SPEED,
+                                             VARY_SWING)
+        dt = .01
+        name = 'crowd_obstacle_vary_1'
+        ages = np.arange(dt, VARY_DURATION - dt, dt)
+        ys = np.array([positions(VARY_DURATION + age)[name][1] for age in ages])
+        speeds = -np.diff(ys) / dt
+        self.assertTrue(np.all(speeds > 0.09))           # always moving toward -y
+        self.assertAlmostEqual(speeds.max(), VARY_MEAN_SPEED + VARY_SWING, delta=.005)
+        self.assertAlmostEqual(speeds.min(), VARY_MEAN_SPEED - VARY_SWING, delta=.005)
+        slowest = ys[np.argmin(speeds)]
+        self.assertAlmostEqual(slowest, 0., delta=.05)    # slowest where it crosses the route
+        accel = np.abs(np.diff(speeds)) / dt
+        self.assertLess(accel.max(), .05)                 # smooth: no jumps in speed
+        self.assertEqual(positions(VARY_DURATION + 1.)[name][0], LANE_CENTERS_X[7])
+        self.assertNotIn('crowd_obstacle_vary_0', positions(VARY_DURATION + .001))
 
     def test_world_has_collision_geometry_and_matching_initial_population(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,8 @@
+{
+  "outcome": "collision",
+  "detail": "crowd_obstacle_belt1_1: circular footprint overlap",
+  "start_sim_s": 6.002000000000001,
+  "elapsed_s": 7.8260000000000005,
+  "odom_distance_m": 0.9487548255695402,
+  "goal_distance_m": 14.05201949323778
+}

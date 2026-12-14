@@ -1,0 +1,13 @@
+{
+  "run": "predictive-imu-start4-5sethpxh",
+  "outcome": "collision",
+  "elapsed_s": 9.6,
+  "min_gap_m": 0.024,
+  "min_gap_obstacle": "crowd_obstacle_belt1_1",
+  "min_gap_at_s": 9.5,
+  "max_offset_m": 0.0,
+  "reversing_s": 0.0,
+  "takeovers": 0,
+  "escape_ticks": {},
+  "imm": {}
+}

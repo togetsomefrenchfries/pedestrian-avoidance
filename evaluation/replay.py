@@ -168,7 +168,7 @@ def build(run, with_scan=True):
     obstacles = {}
     lane_paths = None
     if (run / 'obstacle_truth.csv').exists() and not (run / 'obstacles.csv').exists():
-        # mixed6: belt cylinders are spawned and removed, so each one is shown
+        # mixed6/mixed8: belt cylinders are spawned and removed, so each one is shown
         # only between its first and last recorded pose.
         obstacle_source = 'Gazebo poses (obstacle_truth.csv)'
         by_name = {}
@@ -179,7 +179,7 @@ def build(run, with_scan=True):
             xy = np.column_stack([np.interp(times, a[:, 0], a[:, 1]), np.interp(times, a[:, 0], a[:, 2])])
             xy[(times < a[0, 0] - STEP) | (times > a[-1, 0] + STEP)] = np.nan
             obstacles[name] = xy
-            radii.setdefault(name, 0.19)  # mixed6 pedestrian cylinders
+            radii.setdefault(name, 0.19)  # mixed-scenario pedestrian cylinders
         names = sorted(obstacles, key=order)
         # Lanes as the paths the obstacles actually took: every belt passage
         # shares one lane, and the arc lane is drawn curved.
@@ -276,8 +276,8 @@ def build(run, with_scan=True):
 
     start_pose = (float(rows[0]['odom_x_m']), float(rows[0]['odom_y_m'])) if rows else (0., 0.)
     scenario = settings.get('crowd') or settings.get('scenario') or fixture
-    # mixed6 motion is deterministic; its runs differ by start offset, not seed.
-    variant = f"start {settings['start']:g} s" if scenario == 'mixed6' and 'start' in settings else f'seed {seed}'
+    # mixed6/mixed8 motion is deterministic; its runs differ by start offset, not seed.
+    variant = f"start {settings['start']:g} s" if scenario in ('mixed6', 'mixed8') and 'start' in settings else f'seed {seed}'
     label = ' · '.join(str(v) for v in (scenario, planner.get('mode'), f'route {route}', variant) if v)
     return dict(
         run=run.name, label=label, fixture=fixture, route=route, start=round(start, 3),

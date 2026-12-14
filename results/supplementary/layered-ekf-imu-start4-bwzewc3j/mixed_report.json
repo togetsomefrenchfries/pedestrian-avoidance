@@ -1,0 +1,18 @@
+{
+  "run": "layered-ekf-imu-start4-bwzewc3j",
+  "outcome": "goal",
+  "elapsed_s": 81.8,
+  "min_gap_m": 0.158,
+  "min_gap_obstacle": "crowd_obstacle_belt2_3",
+  "min_gap_at_s": 25.6,
+  "max_offset_m": 0.1,
+  "reversing_s": 1.9,
+  "takeovers": 3,
+  "escape_ticks": {
+    "reverse-right": 3,
+    "reverse": 16,
+    "forward-left": 8,
+    "forward": 40
+  },
+  "imm": {}
+}

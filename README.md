@@ -1,8 +1,15 @@
 # Layered dynamic-obstacle avoidance for a TurtleBot3 (ROS 2 Jazzy, Nav2, Gazebo)
 
-A TurtleBot3 Burger drives a straight 15 m route at up to 0.22 m/s. Six lanes of
-moving obstacles cross the route: two conveyor belts, two harmonic sweeps, an arc
-and a stop-and-go walker. The obstacles move at up to 0.42 m/s. The robot senses
+A TurtleBot3 Burger drives a straight 15 m route at up to 0.22 m/s. Eight lanes of
+moving obstacles cross the route:
+- two conveyor belts, each releasing a person every 6 s;
+- two harmonic sweeps;
+- two arcs bent in opposite directions;
+- a stop-and-go walker;
+- a walker whose speed changes smoothly from fast to slow to fast.
+
+Eleven or twelve obstacles are in the room at a time, moving at up to 0.43 m/s,
+almost twice the robot's top speed. The robot senses
 them only with its 2D LiDAR. Gazebo ground truth is used offline, for scoring only.
 
 For every module's algorithm, all parameters, and the full results, see
@@ -12,7 +19,7 @@ For every module's algorithm, all parameters, and the full results, see
 
 | Layer | What it does | Code |
 | --- | --- | --- |
-| 1. Prediction | Clusters each LiDAR scan and fits a 0.19 m circle to every cluster. Each obstacle is tracked by a three-mode IMM Kalman filter (stationary / uniform / maneuver). Obstacles that look like they are changing their motion get a faster-growing forecast uncertainty. | `dynamic_avoidance/tracking.py`, `imm.py` |
+| 1. Prediction | Clusters each LiDAR scan and fits a 0.19 m circle to every cluster. Each obstacle is tracked by a three-mode IMM Kalman filter (stationary / uniform / maneuver). Obstacles that look like they are changing their motion get a faster-growing forecast uncertainty. A CTRV extended Kalman filter (state x, y, speed, heading, turn rate) can replace it with `--tracker ekf`. | `dynamic_avoidance/tracking.py`, `imm.py`, `ctrv_ekf.py` |
 | 2. Local planner | Nav2 DWB with a custom critic. The reference path is only a soft cost, and slow reversing (−0.10 m/s) is allowed at a cost. Every candidate trajectory is compared with the time-matched obstacle forecasts: a soft 0.30 m clearance cost grows with uncertainty. For the first second there is also a hard worst-case check against any obstacle motion with acceleration ≤ 0.4 m/s². | `nav2/controller.yaml` (`Layered`), `nav2/crowd_dwb/` |
 | 3. Safety supervisor | Sits between Nav2 and the wheels. If the planner's command, stopping included, is forecast to touch an obstacle within 1.5 s, it takes over with the best of brake / full forward / full reverse, straight or turning. | `dynamic_avoidance/supervisor.py` |
 
@@ -23,9 +30,9 @@ supervisor.
 ## Pipeline
 
 ```text
-Gazebo (LiDAR 5 Hz, IMU, wheel odometry, 6 obstacle lanes)
+Gazebo (LiDAR 5 Hz, IMU, wheel odometry, 8 obstacle lanes)
   → localization: /odom from wheel | wheel + IMU heading | wheel/IMU EKF
-  → layer 1, tracker (trial.py): scan → clusters → circle fit → IMM tracks → /crowd/tracks
+  → layer 1, tracker (trial.py): scan → clusters → circle fit → IMM (or CTRV EKF) tracks → /crowd/tracks
   → layer 2, Nav2 DWB + predictive critic, 10 Hz → /cmd_vel_nav
   → layer 3, safety supervisor, 20 Hz → /cmd_vel → robot
 offline: Gazebo truth → collision referee, metrics.json, mixed_report.json, replay.html
@@ -52,9 +59,11 @@ writes a new folder under `runs/`.
 | Command | Purpose |
 | --- | --- |
 | `bash project.sh run --controller layered\|predictive --start S` | One trial. The robot starts at simulation time S (0 < S ≤ 60). The obstacle motion depends only on time, so the same S gives the same encounter for both controllers |
+| `… --tracker imm\|ekf` | Layered obstacle filter (default `imm`): the three-mode IMM, or a CTRV extended Kalman filter. Predictive always uses one constant-velocity Kalman filter |
 | `… --localization wheel\|imu\|ekf` | Localization interface (default `imu`): wheel odometry, wheel travel along the IMU heading, or a wheel/IMU EKF |
+| `… --imu-noise` | Add a small, realistic drift and noise to the IMU heading (MEMS gyro bias 0.005 °/s and noise; see the detailed README) |
 | `… --gui` / `… --domain N` | Open the Gazebo window / use ROS domain N (default 87) for parallel runs |
-| `bash project.sh report runs/<run> …` | Write `mixed_report.json`: outcome, minimum true gap, reversing time, supervisor takeovers, IMM mode statistics |
+| `bash project.sh report runs/<run> …` | Write `mixed_report.json`: outcome, minimum true gap, reversing time, supervisor takeovers, IMM mode statistics for IMM runs |
 | `bash project.sh replay runs/<run>` or `runs` | Self-contained HTML replay of a run, or of every run in a folder plus an index page |
 | `bash project.sh test` | Build, then run the Python and C++ unit tests |
 
@@ -65,7 +74,7 @@ in any browser. Viewing them needs no ROS or Gazebo.
 
 ```bash
 # one run: writes runs/<run>/replay.html
-bash project.sh replay runs/layered-imu-start6-XXXXXXXX
+bash project.sh replay runs/layered-imm-imu-start6-XXXXXXXX
 
 # every finished run in a folder: one replay.html per run, plus runs/replay_index.html
 bash project.sh replay runs
@@ -107,20 +116,29 @@ The replays of the final runs are already in
 
 ## Results
 
-Paired runs at start times 4 s and 6 s, `imu` localization. Gap is the smallest true
-footprint gap from Gazebo poses (robot radius 0.105 m, obstacle radius 0.19 m).
+Paired runs on the eight-lane scenario at start times 4 s and 6 s, `imu`
+localization, Layered with the IMM tracker. Gap is the smallest true footprint gap
+from Gazebo poses (robot radius 0.105 m, obstacle radius 0.19 m).
 
-| Start | Predictive (baseline) | Layered | Layered reversing | Supervisor takeovers |
-| --- | --- | --- | --- | --- |
-| 4 s | collision with harmonic lane 2 after 40.0 s | goal in 80.7 s, min gap 0.18 m | 1.8 s | 1 |
-| 6 s | collision with harmonic lane 2 after 38.2 s | goal in 78.7 s, min gap 0.19 m | 1.7 s | 1 |
+| Start | Predictive (baseline) | Layered (IMM) |
+| --- | --- | --- |
+| 4 s | collision with belt 1 after 9.6 s | goal in 83.4 s, min gap 0.14 m, reversing 2.0 s, 3 supervisor takeovers |
+| 6 s | collision with belt 1 after 7.8 s | goal in 97.5 s, min gap 0.14 m, reversing 5.1 s, 7 supervisor takeovers |
 
-In both pairs the baseline drives into the second harmonic sweep at x ≈ 7.6 m.
-Layered reaches the same spot, where even stopping is forecast to be hit. The
-supervisor reverses it for about 1.7 s, it waits for the sweep to pass, and it then
-crosses behind it. Open
-[`results/replay_index.html`](results/replay_index.html) in a browser to watch the
-four runs.
+Predictive collides at the first belt in both pairs. It stops inside the strip the
+belt's people sweep, because every forward trajectory meets the next person's
+forecast. It cannot reverse, so it waits there until the person reaches it.
+Layered meets the same person at the same time and also stops, but the supervisor
+forecasts that stopping ends in contact and reverses about 0.4 m out of the strip.
+The robot then crosses behind the person, and goes on to finish the whole course,
+staying within 0.14 m of the centreline.
 
-Details, per-run IMM statistics and limitations are in
+Supplementary runs with the CTRV EKF (`--tracker ekf`) and with IMU heading error
+(`--imu-noise`, both trackers) also reach the goal in all six cases. Their run
+times (80–100 s) depend mainly on whether the robot gets across the second belt
+before the next person; see the detailed README.
+
+Open [`results/replay_index.html`](results/replay_index.html) and
+[`results/supplementary/replay_index.html`](results/supplementary/replay_index.html)
+in a browser to watch the runs. Details, IMM mode statistics and limitations are in
 [README_DETAILED.md](README_DETAILED.md#10-results).

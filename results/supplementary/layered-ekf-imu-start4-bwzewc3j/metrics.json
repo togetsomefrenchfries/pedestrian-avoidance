@@ -1,0 +1,27 @@
+{
+  "outcome": "goal",
+  "detail": "",
+  "start_sim_s": 4.0,
+  "elapsed_s": 81.819,
+  "odom_distance_m": 15.731435795468972,
+  "goal_distance_m": 0.180878389941265,
+  "bag_saved": true,
+  "motion": {
+    "mode": "layered",
+    "state": "goal",
+    "last_sample_s": 81.80000000000001,
+    "low_speed_s": 5.9,
+    "sampled_distance_m": 15.731435795468972,
+    "min_lidar_m": 0.2396082771631701,
+    "peak_moving_tracks": 8
+  },
+  "last_matched_sim_s": 85.80000000000001,
+  "position_rmse_m": 0.024545564986109512,
+  "max_position_error_m": 0.0389533168279675,
+  "mean_abs_yaw_error_deg": 0.018930012947107548,
+  "last_true_xy_m": [
+    14.78975281270963,
+    0.007322520532022286
+  ],
+  "true_goal_distance_m": 0.21037466356587256
+}

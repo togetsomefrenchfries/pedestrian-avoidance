@@ -1,8 +1,0 @@
-{
-  "controller": "layered",
-  "start": 6.0,
-  "localization": "imu",
-  "gui": false,
-  "domain": 94,
-  "scenario": "mixed6"
-}

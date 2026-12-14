@@ -1,11 +1,11 @@
-"""Generate the mixed6 arena: a 19 m x 7.6 m walled room with six obstacle lanes."""
+"""Generate the mixed arena: a 19 m x 7.6 m walled room with eight obstacle lanes."""
 import argparse
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 from simulation.scenario import GOAL_X
 
-# One colour per lane: belt1, belt2, shm1, shm2, arc, stop_go.
+# One colour per lane: belt1, belt2, shm1, shm2, arc, stop_go, arc2, vary.
 OBSTACLE_COLORS = (
     '0.94 0.31 0.08 1',
     '0.84 0.11 0.20 1',
@@ -13,6 +13,8 @@ OBSTACLE_COLORS = (
     '0.56 0.76 0.12 1',
     '0.10 0.53 0.23 1',
     '0.08 0.74 0.95 1',
+    '0.22 0.28 0.76 1',
+    '0.87 0.20 0.59 1',
 )
 
 

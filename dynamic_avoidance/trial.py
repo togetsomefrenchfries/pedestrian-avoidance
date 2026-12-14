@@ -29,9 +29,10 @@ from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
 
 from simulation.scenario import GOAL_X, RESET_TOPIC
-from .tracking import Tracker, on_arena_wall, segment_scan
+from .tracking import MODELS, Tracker, on_arena_wall, segment_scan
 
 CONTROLLERS = {'predictive': 'Predictive', 'layered': 'Layered'}
+DEFAULT_TRACKER = {'predictive': 'cv', 'layered': 'imm'}
 TIME_LIMIT_S = 170.
 
 
@@ -59,17 +60,18 @@ def reference_path(position, stamp, goal_x=GOAL_X):
 
 
 class Trial(Node):
-    def __init__(self, mode, output, start_at):
+    def __init__(self, mode, output, start_at, tracker=None):
         super().__init__('crowd_trial', parameter_overrides=[Parameter('use_sim_time', value=True)])
         self.mode, self.route = mode, 'straight'
         self.output = output
         self.goal_x = GOAL_X
         self.start_at = start_at
         self.time_limit = TIME_LIMIT_S
-        # Layered: IMM tracks on circle-fit centres (layer 1). Predictive: one
-        # constant-velocity Kalman filter on the cluster mean. In both, a
-        # track once confirmed as moving stays in the critic while it pauses.
-        self.tracker = Tracker(model='imm' if mode == 'layered' else 'cv')
+        # Layered: IMM or CTRV EKF tracks on circle-fit centres (layer 1).
+        # Predictive: one constant-velocity Kalman filter on the cluster mean.
+        # In all, a track once confirmed as moving stays in the critic while
+        # it pauses.
+        self.tracker = Tracker(model=tracker or DEFAULT_TRACKER[mode])
         self.retain_stopped = True
         self.supervisor = ''
         self.buffer = Buffer(cache_time=Duration(seconds=4), node=self)
@@ -114,7 +116,8 @@ class Trial(Node):
                                  'vx_mps', 'vy_mps', 'variance_x_m2', 'covariance_xy_m2',
                                  'variance_y_m2', 'last_seen_s', 'observed_in_scan',
                                  'variance_vx_m2', 'covariance_vxvy_m2', 'variance_vy_m2',
-                                 'process_noise', 'p_stationary', 'p_uniform', 'p_maneuver'])
+                                 'process_noise', 'p_stationary', 'p_uniform', 'p_maneuver',
+                                 'turn_rate_radps'])
         self.create_timer(0.1, self.tick)
 
     def receive_scan(self, message):
@@ -204,7 +207,8 @@ class Trial(Node):
                                          lead, *state, cov[0, 0], cov[0, 1], cov[1, 1],
                                          track.last_seen, int(track.last_seen == self.tracker.stamp),
                                          cov[2, 2], cov[2, 3], cov[3, 3],
-                                         track.process_noise, *modes])
+                                         track.process_noise, *modes,
+                                         getattr(track, 'turn_rate', math.nan)])
             if track.include_in_prediction(self.retain_stopped):
                 item = TrackMsg()
                 item.id = track.identifier
@@ -296,6 +300,8 @@ def main():
     parser.add_argument('--start-at', type=float, default=6.,
                         help='Simulation time at which the robot starts, in (0, 60] s.')
     parser.add_argument('--output', type=Path, help='Output folder under runs/.')
+    parser.add_argument('--tracker', choices=MODELS,
+                        help='Obstacle filter: cv, imm or ekf (CTRV). Default: imm for layered, cv for predictive.')
     args = parser.parse_args()
     if not 0 < args.start_at <= 60:
         parser.error('--start-at must be in (0, 60] s')
@@ -309,11 +315,11 @@ def main():
             parser.error('--output must be a subdirectory of the project runs folder')
         output.mkdir(parents=True, exist_ok=False)
     (output / 'settings.txt').write_text(
-        f'mode={args.mode}\nroute=straight\nclustering=adaptive\nfilter_walls=True\n'
+        f'mode={args.mode}\ntracker={args.tracker or DEFAULT_TRACKER[args.mode]}\nroute=straight\nclustering=adaptive\nfilter_walls=True\n'
         f'start_at={args.start_at}\nretain_stopped=True\n', encoding='utf-8')
     print(f'Planner output: {output}', flush=True)
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
-    trial = Trial(args.mode, output, args.start_at)
+    trial = Trial(args.mode, output, args.start_at, args.tracker)
     deadline = monotonic() + 35. + 5. * args.start_at
     try:
         while rclpy.ok() and trial.outcome is None:

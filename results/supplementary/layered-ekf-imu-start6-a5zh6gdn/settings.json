@@ -1,0 +1,9 @@
+{
+  "controller": "layered",
+  "start": 6.0,
+  "localization": "imu",
+  "tracker": "ekf",
+  "gui": false,
+  "domain": 96,
+  "scenario": "mixed8"
+}
