@@ -1,0 +1,2 @@
+[INFO] [1797220306.247953230] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scenario/landmark_contacts (gz.msgs.Contacts) -> /scenario/landmark_contacts (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[INFO] [1797220551.575960147] [rclcpp]: signal_handler(SIGINT/SIGTERM)

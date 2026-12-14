@@ -1,0 +1,29 @@
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1797220636.411916204] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1797220636.411950877] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1797220636.427234677] [rosbag2_recorder]: Starting recording to '/home/getso/ros2_ws/final-project-ekf-mixed8/runs/layered-ekf-imunoise-start6-6q7249fa/bag'
+[INFO] [1797220636.432616502] [rosbag2_storage]: Opened database '/home/getso/ros2_ws/final-project-ekf-mixed8/runs/layered-ekf-imunoise-start6-6q7249fa/bag/bag_0.db3' for READ_WRITE.
+[INFO] [1797220636.434148885] [rosbag2_recorder]: Listening for topics...
+[INFO] [1797220636.434225399] [rosbag2_recorder]: Recording...
+[INFO] [1797220636.434458310] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1797220636.434531682] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[INFO] [1797220640.380401653] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[INFO] [1797220640.405531408] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1797220640.412414510] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1797220640.419938660] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1797220640.427035657] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1797220640.435527457] [rosbag2_recorder]: Subscribed to topic '/scenario/trial_collision'
+[INFO] [1797220640.440855278] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1797220640.448686551] [rosbag2_recorder]: Subscribed to topic '/crowd/dynamics'
+[INFO] [1797220640.460189571] [rosbag2_recorder]: Subscribed to topic '/crowd/reference_path'
+[INFO] [1797220640.463698264] [rosbag2_recorder]: Subscribed to topic '/crowd/supervisor'
+[INFO] [1797220640.468302551] [rosbag2_recorder]: Subscribed to topic '/crowd/tracks'
+[INFO] [1797220640.475628299] [rosbag2_recorder]: Subscribed to topic '/wheel/odom'
+[INFO] [1797220640.486525521] [rosbag2_recorder]: Subscribed to topic '/imu'
+[INFO] [1797220640.492576617] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1797220640.499127194] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1797220640.499238053] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1797220640.499259989] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1797220931.643327470] [rosbag2_recorder]: Pausing recording.
+[INFO] [1797220931.643815246] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1797220931.665874139] [rosbag2_recorder]: Recording stopped
+[INFO] [1797220931.695967337] [rosbag2_recorder]: Event publisher thread: Exited

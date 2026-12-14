@@ -1,0 +1,20 @@
+[INFO] [1797220678.520045817] [safety_supervisor]: Takeover: reverse-right, gap 0.10 m vs planner -0.26 m, contact in 1.5 s
+[INFO] [1797220679.440763266] [safety_supervisor]: Takeover: reverse, gap 0.04 m vs planner -0.34 m, contact in 1.3 s
+[INFO] [1797220683.375802379] [safety_supervisor]: Released reverse; planner gap 0.06 m
+[INFO] [1797220694.573823704] [safety_supervisor]: Takeover: forward-left, gap 0.06 m vs planner -0.26 m, contact in 1.5 s
+[INFO] [1797220695.699313866] [safety_supervisor]: Takeover: forward, gap -0.09 m vs planner -0.47 m, contact in 1.1 s
+[INFO] [1797220700.522252272] [safety_supervisor]: Released forward; planner gap 0.07 m
+[INFO] [1797220717.254563097] [safety_supervisor]: Takeover: reverse-right, gap 0.07 m vs planner -0.27 m, contact in 1.5 s
+[INFO] [1797220718.121103155] [safety_supervisor]: Takeover: reverse, gap 0.02 m vs planner -0.34 m, contact in 1.3 s
+[INFO] [1797220722.691538719] [safety_supervisor]: Released reverse; planner gap 0.07 m
+[INFO] [1797220733.311642525] [safety_supervisor]: Takeover: reverse-right, gap 0.12 m vs planner -0.24 m, contact in 1.5 s
+[INFO] [1797220733.965187432] [safety_supervisor]: Takeover: reverse, gap 0.11 m vs planner -0.25 m, contact in 1.5 s
+[INFO] [1797220736.616484695] [safety_supervisor]: Released reverse; planner gap 0.08 m
+[INFO] [1797220748.516226982] [safety_supervisor]: Takeover: forward-left, gap 0.07 m vs planner -0.27 m, contact in 1.5 s
+[INFO] [1797220749.313496129] [safety_supervisor]: Takeover: forward, gap -0.02 m vs planner -0.38 m, contact in 1.3 s
+[INFO] [1797220754.661142955] [safety_supervisor]: Released forward; planner gap 0.08 m
+[INFO] [1797220792.501490367] [safety_supervisor]: Takeover: reverse-left, gap 0.15 m vs planner -0.20 m, contact in 1.5 s
+[INFO] [1797220793.225783183] [safety_supervisor]: Takeover: reverse, gap 0.12 m vs planner -0.23 m, contact in 1.4 s
+[INFO] [1797220796.058174313] [safety_supervisor]: Released reverse; planner gap 0.07 m
+[INFO] [1797220857.443671327] [safety_supervisor]: Takeover: forward, gap 0.20 m vs planner -0.16 m, contact in 1.5 s
+[INFO] [1797220859.836859973] [safety_supervisor]: Released forward; planner gap 0.08 m

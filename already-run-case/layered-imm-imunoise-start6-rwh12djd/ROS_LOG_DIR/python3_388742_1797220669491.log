@@ -1,0 +1,28 @@
+[INFO] [1797220669.600333645] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1797220669.601779480] [rosbag2_recorder]: Event publisher thread: Started
+[INFO] [1797220669.620733559] [rosbag2_recorder]: Starting recording to '/home/getso/ros2_ws/final-project-ekf-mixed8/runs/layered-imm-imunoise-start6-rwh12djd/bag'
+[INFO] [1797220669.628392868] [rosbag2_storage]: Opened database '/home/getso/ros2_ws/final-project-ekf-mixed8/runs/layered-imm-imunoise-start6-rwh12djd/bag/bag_0.db3' for READ_WRITE.
+[INFO] [1797220669.630644621] [rosbag2_recorder]: Listening for topics...
+[INFO] [1797220669.630723847] [rosbag2_recorder]: Recording...
+[INFO] [1797220669.638744379] [rosbag2_recorder]: Topics discovery started.
+[INFO] [1797220669.639889375] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[INFO] [1797220674.691210861] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[INFO] [1797220674.709721108] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1797220674.736159555] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1797220674.744741431] [rosbag2_recorder]: Subscribed to topic '/cmd_vel_nav'
+[INFO] [1797220674.758698132] [rosbag2_recorder]: Subscribed to topic '/crowd/dynamics'
+[INFO] [1797220674.778679439] [rosbag2_recorder]: Subscribed to topic '/crowd/reference_path'
+[INFO] [1797220674.795224771] [rosbag2_recorder]: Subscribed to topic '/crowd/tracks'
+[INFO] [1797220674.814838190] [rosbag2_recorder]: Subscribed to topic '/wheel/odom'
+[INFO] [1797220674.829154339] [rosbag2_recorder]: Subscribed to topic '/imu'
+[INFO] [1797220674.838314011] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1797220674.851414015] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1797220674.866112787] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1797220675.168246593] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[INFO] [1797220675.556870167] [rosbag2_recorder]: Subscribed to topic '/scenario/trial_collision'
+[INFO] [1797220675.584764362] [rosbag2_recorder]: Subscribed to topic '/crowd/supervisor'
+[INFO] [1797220675.584873500] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[INFO] [1797220675.584886913] [rosbag2_recorder]: Topics discovery stopped.
+[INFO] [1797220965.118376502] [rosbag2_recorder]: Pausing recording.
+[INFO] [1797220965.118637737] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1797220965.129890796] [rosbag2_recorder]: Recording stopped

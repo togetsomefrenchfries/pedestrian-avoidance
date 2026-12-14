@@ -1,0 +1,7 @@
+mode=layered
+tracker=ekf
+route=straight
+clustering=adaptive
+filter_walls=True
+start_at=4.0
+retain_stopped=True

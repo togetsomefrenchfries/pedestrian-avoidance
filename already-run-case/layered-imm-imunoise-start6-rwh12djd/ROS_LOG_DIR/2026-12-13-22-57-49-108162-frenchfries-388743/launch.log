@@ -1,0 +1,44 @@
+1797220669.1127570 [INFO] [launch]: All log files can be found below /home/getso/ros2_ws/final-project-ekf-mixed8/runs/layered-imm-imunoise-start6-rwh12djd/ROS_LOG_DIR/2026-12-13-22-57-49-108162-frenchfries-388743
+1797220669.1162081 [INFO] [launch]: Default logging verbosity is set to INFO
+1797220671.6072321 [INFO] [gazebo-1]: process started with pid [388786]
+1797220671.6076763 [INFO] [robot_state_publisher-2]: process started with pid [388787]
+1797220671.6079125 [INFO] [create-3]: process started with pid [388789]
+1797220671.6190498 [INFO] [parameter_bridge-4]: process started with pid [388790]
+1797220671.6195087 [INFO] [python3-5]: process started with pid [388791]
+1797220671.6197629 [INFO] [parameter_bridge-6]: process started with pid [388792]
+1797220671.6198802 [INFO] [python3-7]: process started with pid [388793]
+1797220671.6199684 [INFO] [python3-8]: process started with pid [388794]
+1797220671.6288893 [INFO] [controller_server-9]: process started with pid [388797]
+1797220671.6357105 [INFO] [python3-10]: process started with pid [388798]
+1797220671.6371367 [INFO] [lifecycle_manager-11]: process started with pid [388799]
+1797220671.6374259 [INFO] [python3-12]: process started with pid [388800]
+1797220671.9852269 [parameter_bridge-6] [INFO] [1797220671.984526076] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scenario/landmark_contacts (gz.msgs.Contacts) -> /scenario/landmark_contacts (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+1797220674.1070256 [INFO] [create-3]: process has finished cleanly [pid 388789]
+1797220958.3338950 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1797220958.3583434 [parameter_bridge-6] [INFO] [1797220958.331451274] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1797220958.3602045 [INFO] [python3-12]: sending signal 'SIGINT' to process[python3-12]
+1797220958.3651345 [INFO] [lifecycle_manager-11]: sending signal 'SIGINT' to process[lifecycle_manager-11]
+1797220958.3693397 [INFO] [python3-10]: sending signal 'SIGINT' to process[python3-10]
+1797220958.3728712 [INFO] [controller_server-9]: sending signal 'SIGINT' to process[controller_server-9]
+1797220958.3774354 [INFO] [python3-8]: sending signal 'SIGINT' to process[python3-8]
+1797220958.3818994 [INFO] [python3-7]: sending signal 'SIGINT' to process[python3-7]
+1797220958.3856227 [INFO] [parameter_bridge-6]: sending signal 'SIGINT' to process[parameter_bridge-6]
+1797220958.3871729 [ERROR] [lifecycle_manager-11]: process has died [pid 388799, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args -r __node:=lifecycle_manager_controller --params-file /home/getso/ros2_ws/final-project-ekf-mixed8/runs/layered-imm-imunoise-start6-rwh12djd/controller.yaml'].
+1797220958.3892598 [INFO] [python3-5]: sending signal 'SIGINT' to process[python3-5]
+1797220958.3937380 [INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+1797220958.3972142 [INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+1797220958.3999143 [INFO] [gazebo-1]: sending signal 'SIGINT' to process[gazebo-1]
+1797220958.4020944 [ERROR] [robot_state_publisher-2]: process has died [pid 388787, exit code -2, cmd '/opt/ros/jazzy/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher --params-file /tmp/launch_params_juc79xf4'].
+1797220958.4075489 [parameter_bridge-6] [INFO] [1797220958.386107506] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1797220958.4859865 [INFO] [parameter_bridge-4]: process has finished cleanly [pid 388790]
+1797220958.4877594 [INFO] [parameter_bridge-6]: process has finished cleanly [pid 388792]
+1797220958.5084944 [ERROR] [python3-12]: process has died [pid 388800, exit code -2, cmd 'python3 -m simulation.scenario'].
+1797220958.5374603 [ERROR] [python3-8]: process has died [pid 388794, exit code -2, cmd 'python3 -m evaluation.mixed_truth --output /home/getso/ros2_ws/final-project-ekf-mixed8/runs/layered-imm-imunoise-start6-rwh12djd'].
+1797220958.5414767 [ERROR] [python3-10]: process has died [pid 388798, exit code -2, cmd 'python3 -m dynamic_avoidance.supervisor'].
+1797220958.5437815 [ERROR] [python3-5]: process has died [pid 388791, exit code -2, cmd 'python3 -m dynamic_avoidance.heading_odom --ros-args -p mode:=imu -p imu_noise:=true'].
+1797220958.5442779 [ERROR] [python3-7]: process has died [pid 388793, exit code -2, cmd 'python3 -m simulation.reset_monitor --reset-file /home/getso/ros2_ws/final-project-ekf-mixed8/runs/layered-imm-imunoise-start6-rwh12djd/collision.txt'].
+1797220958.6345623 [INFO] [controller_server-9]: process has finished cleanly [pid 388797]
+1797220963.3626397 [ERROR] [gazebo-1]: process[gazebo-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1797220963.3646431 [INFO] [gazebo-1]: sending signal 'SIGTERM' to process[gazebo-1]
+1797220963.3657486 [ERROR] [gazebo-1]: process has died [pid 388786, exit code -15, cmd 'ruby /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz sim -r -s --headless-rendering -v 2 "/home/getso/ros2_ws/final-project-ekf-mixed8/runs/layered-imm-imunoise-start6-rwh12djd/arena.sdf" --force-version 8'].
+1797220963.3662617 [INFO] [launch]: process[gazebo-1] was required: shutting down launched system

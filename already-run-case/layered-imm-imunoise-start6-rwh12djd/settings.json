@@ -1,0 +1,10 @@
+{
+  "controller": "layered",
+  "start": 6.0,
+  "localization": "imu",
+  "tracker": "imm",
+  "imu_noise": true,
+  "gui": false,
+  "domain": 98,
+  "scenario": "mixed8"
+}

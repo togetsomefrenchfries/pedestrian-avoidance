@@ -1,0 +1,3 @@
+## AI Declaration
+
+Claude Code and OpenAI Codex were used to assist with ROS 2 launch file configuration (`simulation/environment.launch.py`), build environment setup, interactive HTML replay visualization (`evaluation/replay.py`), debugging, and suggestions on IMU usage. All core algorithms and implementations—including LiDAR clustering and multi-object tracking, IMM/CTRV-EKF state estimation, predictive Nav2 DWB critic design, safety supervision, robot localization, simulation scenario logic, and ground-truth evaluation—were independently developed by the team. All AI-assisted code and suggestions were reviewed and validated by the authors.

@@ -1,0 +1,170 @@
+controller_server:
+  ros__parameters:
+    use_sim_time: true
+    controller_frequency: 10.0
+    enable_stamped_cmd_vel: true
+    odom_topic: /odom
+    failure_tolerance: 8.0
+    costmap_update_timeout: 0.8
+    progress_checker_plugins:
+    - progress_checker
+    - patient_progress_checker
+    goal_checker_plugins:
+    - goal_checker
+    controller_plugins:
+    - Predictive
+    - Layered
+    progress_checker:
+      plugin: nav2_controller::SimpleProgressChecker
+      required_movement_radius: 0.15
+      movement_time_allowance: 36.0
+    patient_progress_checker:
+      plugin: nav2_controller::SimpleProgressChecker
+      required_movement_radius: 0.15
+      movement_time_allowance: 75.0
+    goal_checker:
+      plugin: nav2_controller::PositionGoalChecker
+      xy_goal_tolerance: 0.18
+      stateful: true
+    Predictive:
+      plugin: dwb_core::DWBLocalPlanner
+      trajectory_generator_name: dwb_plugins::LimitedAccelGenerator
+      sim_period: 0.1
+      sim_time: 2.0
+      debug_trajectory_details: true
+      discretize_by_time: true
+      time_granularity: 0.1
+      transform_tolerance: 0.3
+      min_vel_x: 0.0
+      min_vel_y: 0.0
+      max_vel_y: 0.0
+      max_vel_x: 0.22
+      max_speed_xy: 0.22
+      min_speed_xy: 0.0
+      min_speed_theta: 0.0
+      max_vel_theta: 1.5
+      acc_lim_x: 0.45
+      decel_lim_x: -0.45
+      acc_lim_y: 0.0
+      decel_lim_y: 0.0
+      acc_lim_theta: 4.0
+      decel_lim_theta: -4.0
+      vx_samples: 8
+      vy_samples: 1
+      vtheta_samples: 17
+      critics:
+      - Oscillation
+      - BaseObstacle
+      - PathAlign
+      - PathDist
+      - GoalDist
+      - GoalAlign
+      - crowd_dwb::PredictiveCritic
+      BaseObstacle.scale: 0.07
+      PathAlign.scale: 18.0
+      PathAlign.forward_point_distance: 0.22
+      PathDist.scale: 26.0
+      GoalDist.scale: 20.0
+      crowd_dwb::PredictiveCritic.scale: 110.0
+      crowd_dwb::PredictiveCritic.uncertainty_scale: 1.0
+      prune_distance: 0.65
+      shorten_transformed_plan: true
+      forward_prune_distance: 0.85
+      GoalAlign.scale: 36.0
+      GoalAlign.forward_point_distance: 0.32
+    Layered:
+      plugin: dwb_core::DWBLocalPlanner
+      trajectory_generator_name: dwb_plugins::LimitedAccelGenerator
+      sim_period: 0.1
+      sim_time: 2.0
+      debug_trajectory_details: true
+      discretize_by_time: true
+      time_granularity: 0.1
+      transform_tolerance: 0.3
+      min_vel_x: -0.1
+      min_vel_y: 0.0
+      max_vel_y: 0.0
+      max_vel_x: 0.22
+      max_speed_xy: 0.22
+      min_speed_xy: 0.0
+      min_speed_theta: 0.0
+      max_vel_theta: 1.5
+      acc_lim_x: 0.45
+      decel_lim_x: -0.45
+      acc_lim_y: 0.0
+      decel_lim_y: 0.0
+      acc_lim_theta: 4.0
+      decel_lim_theta: -4.0
+      vx_samples: 9
+      vy_samples: 1
+      vtheta_samples: 17
+      critics:
+      - Oscillation
+      - BaseObstacle
+      - PathAlign
+      - PathDist
+      - GoalDist
+      - GoalAlign
+      - crowd_dwb::PredictiveCritic
+      BaseObstacle.scale: 0.07
+      PathAlign.scale: 6.0
+      PathAlign.forward_point_distance: 0.22
+      PathDist.scale: 8.0
+      GoalDist.scale: 24.0
+      crowd_dwb::PredictiveCritic.scale: 110.0
+      crowd_dwb::PredictiveCritic.uncertainty_scale: 1.0
+      crowd_dwb::PredictiveCritic.max_obstacle_accel: 0.4
+      crowd_dwb::PredictiveCritic.hard_horizon: 1.0
+      crowd_dwb::PredictiveCritic.hard_sigma_scale: 1.0
+      crowd_dwb::PredictiveCritic.reverse_penalty: 0.5
+      crowd_dwb::PredictiveCritic.arena_bounds:
+      - -1.86
+      - 16.86
+      - -3.68
+      - 3.68
+      Oscillation.oscillation_reset_time: 1.0
+      prune_distance: 0.65
+      shorten_transformed_plan: true
+      forward_prune_distance: 0.85
+      GoalAlign.scale: 36.0
+      GoalAlign.forward_point_distance: 0.32
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: true
+      global_frame: odom
+      robot_base_frame: base_footprint
+      rolling_window: true
+      width: 5
+      height: 5
+      resolution: 0.025
+      robot_radius: 0.17
+      update_frequency: 10.0
+      publish_frequency: 4.0
+      transform_tolerance: 0.3
+      track_unknown_space: false
+      plugins:
+      - obstacle_layer
+      - inflation_layer
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        observation_sources: scan
+        scan:
+          topic: /scan
+          data_type: LaserScan
+          marking: true
+          clearing: true
+          inf_is_valid: true
+          obstacle_max_range: 3.4
+          raytrace_max_range: 3.5
+          observation_persistence: 0.0
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.38
+        cost_scaling_factor: 5.0
+lifecycle_manager_controller:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    node_names:
+    - controller_server

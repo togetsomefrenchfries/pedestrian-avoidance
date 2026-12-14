@@ -1,0 +1,1279 @@
+[INFO] [1797220637.764213870] [controller_server]: 
+	controller_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797220637.774267923] [controller_server]: Creating controller server
+[INFO] [1797220637.853777225] [local_costmap.local_costmap]: 
+	local_costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1797220637.855720516] [local_costmap.local_costmap]: Creating Costmap
+[INFO] [1797220637.864488759] [controller_server]: Configuring controller interface
+[INFO] [1797220637.864577436] [controller_server]: getting progress checker plugins..
+[INFO] [1797220637.864619722] [controller_server]: getting goal checker plugins..
+[INFO] [1797220637.866401301] [controller_server]: Controller frequency set to 10.0000Hz
+[INFO] [1797220637.866588122] [local_costmap.local_costmap]: Configuring
+[INFO] [1797220637.907516682] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[INFO] [1797220637.920369175] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[INFO] [1797220637.937856589] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[INFO] [1797220637.938010509] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[INFO] [1797220637.940052671] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[INFO] [1797220638.080176563] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1797220638.081394430] [controller_server]: Created progress_checker : patient_progress_checker of type nav2_controller::SimpleProgressChecker
+[INFO] [1797220638.084347412] [controller_server]: Controller Server has progress_checker patient_progress_checker  progress checkers available.
+[INFO] [1797220638.085419851] [controller_server]: Created goal checker : goal_checker of type nav2_controller::PositionGoalChecker
+[INFO] [1797220638.086734078] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[INFO] [1797220638.095632459] [controller_server]: Created controller : Predictive of type dwb_core::DWBLocalPlanner
+[INFO] [1797220638.099311898] [controller_server]: Setting transform_tolerance to 0.300000
+[INFO] [1797220638.149046444] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1797220638.151435122] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.152004233] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1797220638.152966946] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.153354959] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1797220638.155608859] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.156153011] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1797220638.159141922] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.159900135] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1797220638.162597668] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.163863772] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1797220638.167230831] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.173127504] [controller_server]: Using critic "crowd_dwb::PredictiveCritic" (crowd_dwb::PredictiveCritic)
+[INFO] [1797220638.198737264] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.201760125] [controller_server]: Created controller : Layered of type dwb_core::DWBLocalPlanner
+[INFO] [1797220638.204881258] [controller_server]: Setting transform_tolerance to 0.300000
+[INFO] [1797220638.242887591] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[INFO] [1797220638.243680468] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.244074630] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[INFO] [1797220638.244810414] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.245499236] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[INFO] [1797220638.247963634] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.248984461] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[INFO] [1797220638.251909738] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.252280663] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[INFO] [1797220638.254736139] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.255241106] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[INFO] [1797220638.258514603] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.260090365] [controller_server]: Using critic "crowd_dwb::PredictiveCritic" (crowd_dwb::PredictiveCritic)
+[INFO] [1797220638.267855907] [controller_server]: Critic plugin initialized
+[INFO] [1797220638.267936320] [controller_server]: Controller Server has Predictive Layered  controllers available.
+[INFO] [1797220638.311476339] [controller_server]: Activating
+[INFO] [1797220638.311543406] [local_costmap.local_costmap]: Activating
+[INFO] [1797220638.311586096] [local_costmap.local_costmap]: Checking transform
+[INFO] [1797220638.311677210] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1797220638.812202241] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1797220639.311854036] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1797220639.812228886] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1797220640.312115474] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1797220640.812049608] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1797220641.312033562] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1797220641.811893284] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1797220642.313447622] [local_costmap.local_costmap]: start
+[INFO] [1797220642.420456833] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[INFO] [1797220661.744123335] [controller_server]: Received a goal, begin computing control effort.
+[WARN] [1797220671.675013051] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 50.0000 Hz.
+[WARN] [1797220671.783504483] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is inf Hz.
+[WARN] [1797220672.006009003] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is inf Hz.
+[ERROR] [1797220677.514272766] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220677.514547066] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220677.515099098] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220678.793372260] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220678.793447679] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220678.806938066] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[WARN] [1797220678.807255587] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 24.3902 Hz.
+[ERROR] [1797220678.893420973] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220678.894351056] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220678.895508306] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220678.983394581] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220678.983524967] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220678.983691692] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220679.079026459] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220679.079160540] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220679.079313997] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220679.193435954] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220679.194357508] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220679.194637490] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220679.339794493] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220679.339928295] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220679.340205793] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[WARN] [1797220679.340495876] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 13.3333 Hz.
+[ERROR] [1797220679.432723760] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220679.432801963] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220679.433021347] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220679.528361020] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220679.528495059] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220679.530066404] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220679.625113132] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220679.637882313] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220679.638592329] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220679.700249769] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220679.701270849] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220679.702246777] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220679.837255421] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220679.839718192] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220679.839912531] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220679.841729827] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is inf Hz.
+[ERROR] [1797220679.912320817] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220679.912428613] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220679.912605158] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220680.035952695] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.036033300] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.036213054] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220680.081677731] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.081838722] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.082694268] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220680.187380074] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.187445771] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.189596050] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220680.373745582] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.373844554] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.373995836] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220680.375448319] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[ERROR] [1797220680.443992263] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.444088933] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.453300552] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220680.548771780] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.548851218] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.548996780] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220680.662527156] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.662605052] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.663070419] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220680.728504575] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.728602088] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.730382638] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220680.849381725] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.849480207] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.849634177] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220680.966382840] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220680.966461674] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220680.966593932] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220681.071169699] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.072200287] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.073732067] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220681.126193739] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.126582085] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.126979432] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220681.232199786] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.232419733] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.232774116] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220681.378740066] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.378825213] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.378964014] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220681.379173262] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 25.6410 Hz.
+[ERROR] [1797220681.466891950] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.466980129] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.467114409] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220681.546640573] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.548676971] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.548876697] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220681.650960254] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.651050152] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.651184577] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220681.732318125] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.734927540] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.735873506] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220681.829185044] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.829266910] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.830651489] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220681.924681819] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220681.927271726] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220681.927533554] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220682.020623551] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.020715376] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.020853187] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220682.174292762] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.176468513] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.177667961] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220682.182742366] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 19.2308 Hz.
+[ERROR] [1797220682.221231879] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.222160237] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.222352764] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220682.355832618] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.355909024] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.356049335] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220682.451848850] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.454486848] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.454709587] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220682.557355634] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.557433989] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.557576415] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220682.640529404] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.643313980] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.643527363] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220682.779637102] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.779726145] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.779880740] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220682.834987875] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.835078242] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.835250255] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220682.983740519] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220682.984252673] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220682.984647541] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220682.986567402] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[ERROR] [1797220683.038177815] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220683.038265494] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220683.038534354] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220683.188184874] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220683.188289128] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220683.188775008] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220683.189367591] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.7778 Hz.
+[ERROR] [1797220683.283460925] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220683.283558637] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220683.283792159] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220683.361735002] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220683.361805355] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220683.361964492] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220683.455018479] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220683.462170559] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220683.462540949] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220683.611893864] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220683.618590699] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220683.620498673] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220683.624135315] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.2558 Hz.
+[ERROR] [1797220683.685103282] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220683.685221059] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220683.685590090] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220683.813372275] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220683.813480864] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220683.813913382] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220683.909936850] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220683.911432808] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220683.912358542] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220684.540962512] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 52.6316 Hz.
+[WARN] [1797220684.674638607] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 32.2581 Hz.
+[WARN] [1797220685.402364707] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.2222 Hz.
+[WARN] [1797220686.226061175] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 34.4828 Hz.
+[WARN] [1797220689.629906017] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 25.6410 Hz.
+[WARN] [1797220690.933698990] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[WARN] [1797220693.059358025] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 16.6667 Hz.
+[WARN] [1797220694.074183708] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 17.5439 Hz.
+[ERROR] [1797220694.188316292] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220694.188413680] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220694.190901553] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220694.191969619] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 17.5439 Hz.
+[ERROR] [1797220694.463986803] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220694.470641136] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220694.470927688] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220694.873064538] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220694.874972444] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220694.875992582] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220694.953126011] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220694.953219790] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220694.953372281] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.058775325] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220695.063411047] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.064645477] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.141341923] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220695.141432323] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.141622197] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.232898637] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220695.233031249] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.233197727] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.382091006] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220695.382181333] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.382860994] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.454934890] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220695.477849162] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.478436483] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.580160514] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220695.580242100] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.580386550] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.656943464] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220695.657010009] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.657146021] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.736680083] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220695.738128361] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.739042042] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.853630652] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220695.853907463] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.854260836] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220695.975082045] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220695.975237264] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220695.975502110] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220696.040769586] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.045480505] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.048528740] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220696.182571076] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.188973119] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.189193572] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220696.257984323] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.258058928] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.258239915] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220696.365860548] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.368829447] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.369030276] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220696.463934978] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.466767495] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.467003225] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220696.552270706] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.552380803] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.552515648] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220696.691582723] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.691662214] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.691886238] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220696.698823908] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.7391 Hz.
+[ERROR] [1797220696.780867289] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.781000436] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.781159718] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220696.860223011] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.860306487] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.860435753] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220696.971044567] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220696.971126439] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220696.971264109] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.050834978] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.051716965] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.052798663] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.153560517] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.153640878] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.153794674] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.265325350] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.265415181] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.265550202] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.331994822] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.332085284] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.332257287] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.454533445] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.455869410] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.456116546] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.536986399] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.537057816] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.537813239] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.688169776] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.688245924] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.688402111] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.756275890] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.756572677] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.756796442] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.844272333] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.844381509] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.844514428] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220697.955060918] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220697.955156100] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220697.955289723] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.052282923] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.052367226] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.052495871] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.185814075] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.185881280] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.186017563] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.250069480] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.250145286] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.250327887] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.365889733] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.366017198] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.366200047] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.450771212] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.452356497] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.460466002] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.540609356] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.540704103] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.540830782] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.625474922] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.625563356] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.625694350] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.747939265] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.748035721] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.748244788] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.862504043] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.864007757] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.877056918] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220698.975639659] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220698.992413395] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220698.992657975] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220699.059146076] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220699.059236342] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220699.059368030] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220699.137735171] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220699.137851685] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220699.137994417] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220699.279487384] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220699.279579626] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220699.279710083] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220699.354700624] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220699.354788623] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220699.355705569] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220699.464001423] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220699.464081929] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220699.464215511] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220699.605198805] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220699.605281225] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220699.605462915] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220699.605673246] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 19.6078 Hz.
+[ERROR] [1797220699.726609184] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220699.726700153] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220699.727160807] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220699.737472955] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.2766 Hz.
+[ERROR] [1797220699.847726451] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220699.847854599] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220699.848040544] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220699.854203969] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 29.4118 Hz.
+[ERROR] [1797220699.928977007] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220699.929131621] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220699.929579099] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220700.075347028] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220700.078050454] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220700.079682917] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220700.083113049] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 38.4615 Hz.
+[ERROR] [1797220700.148835066] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220700.148997464] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220700.149170481] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220700.249807311] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220700.249982863] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220700.250136639] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220700.387080272] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220700.387162682] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220700.387355613] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220700.387665493] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.2222 Hz.
+[ERROR] [1797220700.485564602] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220700.485635451] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220700.485812504] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220700.591769091] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220700.606197534] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220700.613141668] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220700.613572937] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 26.3158 Hz.
+[WARN] [1797220700.720929060] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 38.4615 Hz.
+[WARN] [1797220700.953756546] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 18.8679 Hz.
+[WARN] [1797220701.463868242] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 18.8679 Hz.
+[WARN] [1797220711.020543412] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.7273 Hz.
+[WARN] [1797220714.741692218] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 25.6410 Hz.
+[WARN] [1797220714.856679597] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 37.0370 Hz.
+[WARN] [1797220715.487747808] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.2766 Hz.
+[WARN] [1797220715.889794862] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 24.3902 Hz.
+[WARN] [1797220716.005380839] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 18.5185 Hz.
+[WARN] [1797220716.113044913] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 142.8571 Hz.
+[WARN] [1797220716.343145350] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 19.6078 Hz.
+[WARN] [1797220716.747232563] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.4082 Hz.
+[WARN] [1797220716.860365009] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[ERROR] [1797220716.941345415] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220716.947803524] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220716.950030158] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220717.065361198] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220717.065459705] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220717.065885159] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220717.073443808] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 17.5439 Hz.
+[ERROR] [1797220717.486978978] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220717.487074830] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220717.487306859] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[WARN] [1797220717.490803723] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.0000 Hz.
+[ERROR] [1797220717.631178449] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220717.631292051] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220717.631463255] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[WARN] [1797220717.635947377] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 18.8679 Hz.
+[ERROR] [1797220717.740743155] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220717.740831043] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220717.741091873] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[WARN] [1797220717.741360046] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 18.8679 Hz.
+[ERROR] [1797220717.815417841] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220717.824580998] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220717.825915857] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220717.890769286] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220717.891752825] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220717.892060417] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220718.003205190] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220718.003283428] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.003415181] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220718.127200407] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220718.127278234] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.127412357] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220718.207170906] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220718.208457518] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.221592446] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220718.318093710] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220718.318236082] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.318395603] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220718.419494391] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220718.419579771] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.420098029] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220718.525623400] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220718.525710013] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.525912694] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220718.635962015] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220718.646439998] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.647396558] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220718.651046560] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.4082 Hz.
+[ERROR] [1797220718.729090235] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220718.733512235] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.733838721] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220718.829875163] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220718.829983277] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.830153554] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220718.936781537] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220718.936870088] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220718.937017011] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.014906416] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.014989237] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.015133420] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.114386090] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.120971549] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.121719213] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.190671468] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.190769785] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.190943317] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.318938517] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.334054849] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.334816576] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.402697225] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.402788684] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.402926083] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.523623778] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.525928997] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.526131741] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.644190827] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.644275502] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.644819359] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.706853768] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.708780289] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.709020135] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.830534599] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.830619713] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.835643832] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220719.902466846] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220719.903387186] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220719.907221973] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220720.065829963] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.065905696] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.066172852] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220720.066362955] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[ERROR] [1797220720.123303346] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.123491400] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.123660577] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220720.239503077] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.239589147] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.240582261] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220720.327491243] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.327575930] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.327795288] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220720.417475640] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.417566069] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.417687281] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220720.517919379] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.518009547] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.518259725] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220720.660655370] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.661001857] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.661185480] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220720.667928136] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.0270 Hz.
+[ERROR] [1797220720.734227837] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.734313814] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.737509103] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220720.835561760] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.840491779] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.840795210] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220720.946115621] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220720.946205384] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220720.946407041] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220721.040520592] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.040603293] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.040955355] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220721.122052051] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.122133806] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.122275517] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220721.305331086] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.308766293] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.309232880] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220721.309643557] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.2558 Hz.
+[ERROR] [1797220721.363989953] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.365076475] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.365958418] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220721.514412620] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.515532786] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.516332944] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220721.520223055] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 32.2581 Hz.
+[ERROR] [1797220721.596408596] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.596530225] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.606982518] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220721.677451215] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.678928134] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.679143560] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220721.766958148] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.767036148] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.767212065] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220721.862631116] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.865439151] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.866464813] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220721.983648832] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220721.989090350] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220721.989500371] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220722.074895571] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220722.074974975] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220722.075434895] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220722.226717318] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220722.226802359] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220722.231802361] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220722.232354457] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.8333 Hz.
+[ERROR] [1797220722.298045184] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220722.299306842] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220722.299507157] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220722.407385320] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220722.408503937] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220722.409198805] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220722.492979371] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220722.495184021] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220722.495385200] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220722.592568779] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220722.592644949] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220722.592806961] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220722.707821270] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220722.708376215] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220722.710038566] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220722.828242913] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220722.828348972] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220722.829775669] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220722.842234199] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.0000 Hz.
+[ERROR] [1797220722.895709512] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220722.901229565] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220722.901430400] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220723.005756545] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220723.005875063] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220723.006013779] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220723.100886649] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220723.101025500] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220723.101203122] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220723.212959190] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220723.213041652] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220723.213171964] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220727.754464304] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 26.3158 Hz.
+[WARN] [1797220730.170372324] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 25.6410 Hz.
+[WARN] [1797220730.377825774] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.4082 Hz.
+[WARN] [1797220730.641742177] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.2766 Hz.
+[WARN] [1797220730.753030572] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.7273 Hz.
+[WARN] [1797220731.003090376] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 12.8205 Hz.
+[WARN] [1797220731.217551444] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 14.9254 Hz.
+[WARN] [1797220731.579877894] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 19.6078 Hz.
+[WARN] [1797220731.730903845] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 13.8889 Hz.
+[WARN] [1797220731.881717206] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 14.7059 Hz.
+[WARN] [1797220732.009324182] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 32.2581 Hz.
+[WARN] [1797220732.123764336] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 31.2500 Hz.
+[WARN] [1797220732.227989774] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 40.0000 Hz.
+[ERROR] [1797220732.317291209] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220732.320278210] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220732.321299172] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220732.751641671] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 14.7059 Hz.
+[WARN] [1797220732.873235756] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.2766 Hz.
+[ERROR] [1797220733.454155767] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220733.454243170] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220733.454393604] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220733.536136993] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220733.536227500] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220733.536626679] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220733.674583644] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220733.674690440] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220733.674841526] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[WARN] [1797220733.675623037] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 45.4545 Hz.
+[ERROR] [1797220733.737047412] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220733.737906256] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220733.738087073] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220733.859314582] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220733.859397845] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220733.859580473] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220733.916768479] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220733.917301824] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220733.917456160] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220734.049520481] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220734.049605907] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.050068304] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220734.149873852] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.150689533] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.151465020] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.228196700] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.228901778] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.229837133] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.311300614] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.311377172] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.311512135] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.414296531] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.414388269] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.414673233] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.519842734] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.519940061] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.521194327] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.651696082] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.651780049] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.655857449] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.759571736] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.759653871] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.763451932] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.840648976] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.841504394] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.842532465] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.932299577] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.933045696] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.933585675] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.029313828] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.029414383] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.030777607] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.183932121] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.184014401] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.184548311] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220735.213168087] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.2558 Hz.
+[ERROR] [1797220735.322823953] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.329773450] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.330162343] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220735.330620891] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.8333 Hz.
+[ERROR] [1797220734.314573767] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.315503735] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.320828546] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220734.325047642] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.2766 Hz.
+[ERROR] [1797220734.398033396] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.398120374] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.398265862] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.568737598] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.569043144] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.571251258] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220734.571746377] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.2766 Hz.
+[ERROR] [1797220734.655070814] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.655157493] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.655317820] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.753053162] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.753157050] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.753305011] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.845678375] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.863462157] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.863686407] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220734.943779072] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220734.947614771] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220734.948699521] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.020863426] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.020942363] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.021203256] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.170492052] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.170825819] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.171027985] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.233187253] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.233824362] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.234664475] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.347979165] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.348061703] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.348536626] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.446512191] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.446643575] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.446822602] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.537920714] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.538016788] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.538162856] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.639263308] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.639350152] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.642744532] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.742220236] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.742414572] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.743944701] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.823571979] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.823659020] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.824774157] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220735.964158372] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220735.976356364] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220735.977770475] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220735.978118346] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[ERROR] [1797220736.045121872] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.045231492] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.052645352] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220736.145472806] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.145551070] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.146971756] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220736.262580532] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.265457144] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.266375830] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220736.320845125] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.320918297] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.321070141] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220736.420322071] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.420404274] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.420549832] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220736.546304972] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.546378798] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.546518132] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220736.657052582] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.657139366] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.657294833] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220736.751402859] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.753307914] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.755396598] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220736.844599266] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.844681397] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.845075318] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220736.922152723] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220736.922319220] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220736.922509757] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220737.035054353] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220737.035129780] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220737.035457702] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220737.161213197] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220737.161294961] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220737.161435621] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220737.259365037] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220737.261922835] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220737.262273593] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220737.406920725] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220737.410132550] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220737.410376708] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220737.414656839] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 18.1818 Hz.
+[WARN] [1797220737.624271137] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 47.6190 Hz.
+[WARN] [1797220737.751299446] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 47.6190 Hz.
+[WARN] [1797220738.559489897] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.0270 Hz.
+[WARN] [1797220739.030293905] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[WARN] [1797220739.241118992] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 47.6190 Hz.
+[WARN] [1797220739.443528660] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 62.5000 Hz.
+[WARN] [1797220739.817122715] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.0000 Hz.
+[WARN] [1797220740.260530019] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.2766 Hz.
+[WARN] [1797220740.374986653] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.2222 Hz.
+[WARN] [1797220740.494482257] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 26.3158 Hz.
+[WARN] [1797220740.724625074] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 18.5185 Hz.
+[WARN] [1797220741.736036970] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 19.6078 Hz.
+[WARN] [1797220744.347714323] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.4082 Hz.
+[WARN] [1797220746.949487663] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 29.4118 Hz.
+[WARN] [1797220747.350300252] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.7273 Hz.
+[WARN] [1797220747.454790085] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.2558 Hz.
+[ERROR] [1797220748.105307466] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220748.105390525] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220748.105541505] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220748.356650255] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.7778 Hz.
+[WARN] [1797220748.463070524] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 19.6078 Hz.
+[ERROR] [1797220748.542651955] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220748.542733098] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220748.542896760] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220748.603196176] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220748.603859746] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220748.604034400] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220748.827000364] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220748.828404714] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220748.828616358] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220748.958565454] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220748.958646959] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220748.958848460] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220749.055554112] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220749.065808874] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220749.066093350] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[WARN] [1797220749.067396954] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.7391 Hz.
+[ERROR] [1797220749.139573583] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220749.140636388] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220749.142197657] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220749.210178863] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220749.210257936] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220749.210434473] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220749.351398673] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220749.351492153] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220749.351720833] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220749.439960221] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220749.448687181] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220749.449633695] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220749.551034723] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220749.551122521] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220749.551315680] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220749.677951812] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220749.678048169] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220749.678244754] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220749.679040233] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 33.3333 Hz.
+[ERROR] [1797220749.810664723] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220749.814564193] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220749.814777513] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220749.817637476] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 34.4828 Hz.
+[ERROR] [1797220749.895473111] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220749.895562564] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220749.895777572] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220750.034588941] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.034660955] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.034810925] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220750.035215671] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 28.5714 Hz.
+[ERROR] [1797220750.101812275] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.101900684] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.102033234] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220750.181922727] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.182095238] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.182256551] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220750.294831570] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.294905489] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.299436957] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220750.428709691] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.428779087] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.428907166] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220750.544068838] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.551194142] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.551395509] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220750.551665740] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 18.5185 Hz.
+[ERROR] [1797220750.652696843] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.652774632] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.656419786] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220750.663000586] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.7391 Hz.
+[ERROR] [1797220750.767110625] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.767192720] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.767334368] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220750.767609777] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 29.4118 Hz.
+[ERROR] [1797220750.864604353] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.864834478] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.865398704] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220750.869780256] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.7778 Hz.
+[ERROR] [1797220750.935022833] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220750.935106160] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220750.935241153] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220751.048880922] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.049005171] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.049671112] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220751.129098958] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.129166325] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.129995120] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220751.280245643] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.280398862] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.280658943] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220751.280886847] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 28.5714 Hz.
+[ERROR] [1797220751.367546547] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.367711462] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.368314609] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220751.489379695] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.489597393] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.490103449] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220751.492067094] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.7391 Hz.
+[ERROR] [1797220751.569449410] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.569519582] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.569662669] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220751.676393688] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.676702207] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.679316464] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220751.750789397] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.750887038] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.752683730] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220751.851956827] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.852413747] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.852726995] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220751.950484301] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220751.951527073] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220751.951888763] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220752.056122969] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.059887910] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.064062533] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220752.160678292] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.163502710] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.163700570] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220752.255304541] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.255392095] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.255547059] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220752.343279219] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.343359264] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.343504213] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220752.493496929] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.495068436] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.495831532] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220752.509981715] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 25.6410 Hz.
+[ERROR] [1797220752.561298042] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.566579689] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.566813155] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220752.684687488] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.684771841] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.685375676] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220752.796138774] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.796473992] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.798477960] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220752.859949464] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.860033797] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.862437234] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220752.984849636] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220752.984943714] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220752.985823248] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.059042361] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.059246259] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.061085988] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.161884377] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.165326265] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.165886747] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.276629698] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.276698030] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.278196912] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.357736300] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.357817505] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.358145691] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.476055074] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.476136714] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.476369155] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.577518333] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.577667621] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.578086800] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.652155283] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.652322892] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.653749642] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.756946322] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.757027951] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.761622462] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.853637060] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.855716921] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.856141401] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220753.983947479] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220753.984090129] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220753.984527265] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220754.078762761] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220754.078852241] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220754.079013864] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220754.163847702] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220754.164753770] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220754.165179514] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220754.314439327] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220754.314706596] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220754.317999288] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220754.318284837] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 32.2581 Hz.
+[ERROR] [1797220754.387826579] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220754.387920470] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220754.388092212] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220754.632394497] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220754.632492624] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220754.632709044] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220754.643002919] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 24.3902 Hz.
+[ERROR] [1797220754.747850819] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220754.748482035] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220754.749160737] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220754.753111390] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.7778 Hz.
+[WARN] [1797220754.972645749] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 21.7391 Hz.
+[WARN] [1797220755.102222070] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 29.4118 Hz.
+[WARN] [1797220755.222074478] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 20.8333 Hz.
+[WARN] [1797220755.828798274] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.7778 Hz.
+[WARN] [1797220756.533186805] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 19.6078 Hz.
+[WARN] [1797220760.043782576] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 25.6410 Hz.
+[WARN] [1797220760.744828657] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 33.3333 Hz.
+[WARN] [1797220761.557423343] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[WARN] [1797220764.467224628] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 18.1818 Hz.
+[WARN] [1797220765.185303631] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 31.2500 Hz.
+[WARN] [1797220770.904032696] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 62.5000 Hz.
+[WARN] [1797220785.215068445] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.7778 Hz.
+[WARN] [1797220786.918965559] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 43.4783 Hz.
+[WARN] [1797220789.424884725] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[WARN] [1797220791.464610325] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.2558 Hz.
+[ERROR] [1797220791.582914258] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220791.583010605] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220791.583181419] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220791.583443725] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.8095 Hz.
+[ERROR] [1797220791.692697229] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220791.696831237] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220791.697476270] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220791.697764327] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.7778 Hz.
+[ERROR] [1797220792.673540101] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220792.673634759] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220792.673942511] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220792.802165700] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220792.802239671] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220792.802594353] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[WARN] [1797220792.802934476] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 31.2500 Hz.
+[ERROR] [1797220792.876794142] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220792.876889431] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220792.877175907] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220793.001220093] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220793.001307651] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.001637756] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[WARN] [1797220793.014329610] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.2222 Hz.
+[ERROR] [1797220793.069999293] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220793.070830356] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.071118881] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220793.202145744] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220793.202241540] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.202488692] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220793.282286236] [DWBLocalPlanner]: No valid trajectories out of 153! 
+[ERROR] [1797220793.282397234] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.283644677] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 153! 
+[ERROR] [1797220793.371771139] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220793.376312582] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.376575856] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220793.490979458] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220793.497515295] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.506093025] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220793.638213099] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220793.646151844] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.647531374] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220793.647731937] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 14.7059 Hz.
+[ERROR] [1797220793.702493839] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220793.702586799] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.702722654] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220793.801132570] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220793.801211549] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.801341412] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220793.905822664] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220793.905904748] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220793.906049036] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.010026361] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.010108476] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.010232823] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.084837340] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.084971104] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.085121674] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.198076639] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.198149968] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.198419749] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.287153130] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.291559736] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.291909027] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.417952286] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.418034266] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.418172656] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.492071528] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.492253903] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.492416922] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.607122684] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.608906502] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.609378122] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.685430367] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.686835702] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.687032271] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.818640359] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.819272825] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.819415675] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220794.932122299] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220794.936949455] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220794.937161081] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.022604185] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.022680049] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.022813192] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.093507413] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.093576499] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.093705317] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.219868259] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.220368026] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.220543826] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.303479900] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.304696454] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.304884112] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.387976479] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.388045918] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.388184162] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.489606340] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.489682060] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.489874676] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.596927247] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.597009714] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.597155462] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.681024421] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.681954684] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.682327311] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.805258067] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.805355705] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.805539224] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.905286768] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.905389414] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.905541247] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220795.991405972] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220795.991553054] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220795.991717646] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220796.121882609] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220796.122941338] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220796.123656044] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220796.200062991] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220796.200143896] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220796.200316953] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220796.308842155] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220796.313538291] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220796.313758754] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220796.391556052] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220796.396093574] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220796.396870494] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220796.498866725] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220796.498948229] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220796.499090665] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220797.504859686] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 40.0000 Hz.
+[WARN] [1797220801.736431409] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 33.3333 Hz.
+[WARN] [1797220801.838927694] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 23.2558 Hz.
+[WARN] [1797220811.852441049] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 32.2581 Hz.
+[WARN] [1797220813.054197315] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 71.4286 Hz.
+[WARN] [1797220817.787851268] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 35.7143 Hz.
+[WARN] [1797220818.420811110] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 34.4828 Hz.
+[WARN] [1797220823.232108208] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 25.6410 Hz.
+[WARN] [1797220830.695561188] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.2222 Hz.
+[WARN] [1797220833.597625845] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 43.4783 Hz.
+[WARN] [1797220834.059342981] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 15.6250 Hz.
+[WARN] [1797220841.980804200] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 28.5714 Hz.
+[WARN] [1797220842.098845114] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.7273 Hz.
+[WARN] [1797220848.221004561] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 22.2222 Hz.
+[WARN] [1797220848.548655606] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 37.0370 Hz.
+[ERROR] [1797220857.093036299] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220857.093282271] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220857.093454136] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220857.499061474] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220857.499654036] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220857.501614231] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220857.633459285] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220857.633543497] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220857.637647323] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220857.691925473] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220857.692012235] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220857.692207417] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220857.788899218] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220857.788987887] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220857.789128123] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220857.900800211] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220857.900900838] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220857.901117504] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.013259784] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.013333851] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.013461143] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.122983978] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.123063714] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.123223267] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.194591901] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.196316316] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.196509270] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.289151990] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.290937014] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.291149886] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.400658255] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.400735668] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.400869717] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.499987700] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.503265665] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.503495066] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.633091107] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.634030809] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.635499877] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.706533404] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.706635575] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.706778185] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.807352033] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.808062094] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.808252312] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220858.904666661] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220858.904738603] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220858.904882539] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220859.001166302] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220859.001248473] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220859.001387735] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220859.142304681] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220859.142393899] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220859.142542623] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220859.149157239] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 26.3158 Hz.
+[ERROR] [1797220859.250163319] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220859.250243189] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220859.250434557] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220859.250774416] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 25.6410 Hz.
+[ERROR] [1797220859.302434638] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220859.305029812] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220859.305396413] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220859.382410033] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220859.382493903] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220859.382646761] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220859.492700196] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220859.492784678] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220859.492960294] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220859.631230639] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220859.631307214] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220859.632085418] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220859.721924021] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220859.722000015] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220859.722159765] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220859.941704495] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220859.941846944] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220859.942016011] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220859.965465745] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 90.9091 Hz.
+[WARN] [1797220869.767236004] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 28.5714 Hz.
+[WARN] [1797220873.070279531] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 30.3030 Hz.
+[WARN] [1797220876.074280379] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 40.0000 Hz.
+[WARN] [1797220881.977979515] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 66.6667 Hz.
+[WARN] [1797220890.085705026] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 27.7778 Hz.
+[ERROR] [1797220894.024933795] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220894.025022114] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220894.026220172] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[ERROR] [1797220894.128421830] [DWBLocalPlanner]: No valid trajectories out of 162! 
+[ERROR] [1797220894.132160657] [DWBLocalPlanner]: 1.00: crowd_dwb::PredictiveCritic/inside reachable set
+[WARN] [1797220894.132882644] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 162! 
+[WARN] [1797220894.577738922] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 125.0000 Hz.
+[WARN] [1797220905.016708961] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 25.0000 Hz.
+[INFO] [1797220930.197652583] [controller_server]: Reached the goal!
+[INFO] [1797220930.860506386] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1797220930.860816341] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[INFO] [1797220930.861049663] [controller_server]: Deactivating
+[INFO] [1797220930.861218011] [local_costmap.local_costmap]: Deactivating
+[INFO] [1797220930.882701148] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[INFO] [1797220930.898603072] [controller_server]: Cleaning up
+[INFO] [1797220930.920960114] [local_costmap.local_costmap]: Cleaning up
+[INFO] [1797220931.004332372] [controller_server]: Destroying bond (controller_server) to lifecycle manager.

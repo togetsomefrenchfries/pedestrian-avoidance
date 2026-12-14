@@ -1,0 +1,888 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="crowd">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu" />
+    <model name="floor">
+      <static>true</static>
+      <pose>7.5 0 -0.06 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>19 7.6 0.12</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>19 7.6 0.12</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.84 0.84 1</ambient>
+            <diffuse>0.84 0.84 0.84 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="finish_line">
+      <static>true</static>
+      <pose>15.0 0 0.002 0 0 0</pose>
+      <link name="checkerboard">
+        <visual name="tile_0_0">
+          <pose>-0.240 -1.320 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_1">
+          <pose>-0.240 -1.080 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_2">
+          <pose>-0.240 -0.840 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_3">
+          <pose>-0.240 -0.600 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_4">
+          <pose>-0.240 -0.360 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_5">
+          <pose>-0.240 -0.120 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_6">
+          <pose>-0.240 0.120 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_7">
+          <pose>-0.240 0.360 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_8">
+          <pose>-0.240 0.600 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_9">
+          <pose>-0.240 0.840 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_10">
+          <pose>-0.240 1.080 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_0_11">
+          <pose>-0.240 1.320 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_0">
+          <pose>0.000 -1.320 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_1">
+          <pose>0.000 -1.080 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_2">
+          <pose>0.000 -0.840 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_3">
+          <pose>0.000 -0.600 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_4">
+          <pose>0.000 -0.360 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_5">
+          <pose>0.000 -0.120 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_6">
+          <pose>0.000 0.120 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_7">
+          <pose>0.000 0.360 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_8">
+          <pose>0.000 0.600 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_9">
+          <pose>0.000 0.840 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_10">
+          <pose>0.000 1.080 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_1_11">
+          <pose>0.000 1.320 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_0">
+          <pose>0.240 -1.320 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_1">
+          <pose>0.240 -1.080 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_2">
+          <pose>0.240 -0.840 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_3">
+          <pose>0.240 -0.600 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_4">
+          <pose>0.240 -0.360 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_5">
+          <pose>0.240 -0.120 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_6">
+          <pose>0.240 0.120 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_7">
+          <pose>0.240 0.360 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_8">
+          <pose>0.240 0.600 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_9">
+          <pose>0.240 0.840 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_10">
+          <pose>0.240 1.080 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.96 0.96 0.96 1</ambient>
+            <diffuse>0.96 0.96 0.96 1</diffuse>
+          </material>
+        </visual>
+        <visual name="tile_2_11">
+          <pose>0.240 1.320 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.24 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.03 0.03 0.03 1</ambient>
+            <diffuse>0.03 0.03 0.03 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="north">
+      <static>true</static>
+      <pose>7.5 3.75 0.45 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>19 0.14 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>19 0.14 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.76 0.76 0.76 1</ambient>
+            <diffuse>0.76 0.76 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="south">
+      <static>true</static>
+      <pose>7.5 -3.75 0.45 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>19 0.14 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>19 0.14 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.76 0.76 0.76 1</ambient>
+            <diffuse>0.76 0.76 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="east">
+      <static>true</static>
+      <pose>16.93 0 0.45 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.14 7.6 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.14 7.6 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.76 0.76 0.76 1</ambient>
+            <diffuse>0.76 0.76 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="west">
+      <static>true</static>
+      <pose>-1.93 0 0.45 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.14 7.6 0.9</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.14 7.6 0.9</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.76 0.76 0.76 1</ambient>
+            <diffuse>0.76 0.76 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <light name="sun" type="directional">
+      <pose>0 0 5 0 0 0</pose>
+      <direction>-0.4 0.1 -1</direction>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+    </light>
+    <model name="crowd_obstacle_belt1_-2">
+      <static>true</static>
+      <pose>1.2 1.6400000000000001 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.94 0.31 0.08 1</ambient>
+            <diffuse>0.94 0.31 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_belt1_-1">
+      <static>true</static>
+      <pose>1.2 -0.8799999999999999 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.94 0.31 0.08 1</ambient>
+            <diffuse>0.94 0.31 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_belt1_0">
+      <static>true</static>
+      <pose>1.2 -3.4 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.94 0.31 0.08 1</ambient>
+            <diffuse>0.94 0.31 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_belt2_-3">
+      <static>true</static>
+      <pose>3.4944717848928804 2.8042888439769103 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.84 0.11 0.20 1</ambient>
+            <diffuse>0.84 0.11 0.20 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_belt2_-2">
+      <static>true</static>
+      <pose>3.056878377172216 0.3225733063861462 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.84 0.11 0.20 1</ambient>
+            <diffuse>0.84 0.11 0.20 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_belt2_-1">
+      <static>true</static>
+      <pose>2.6192849694515514 -2.159142231204618 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.84 0.11 0.20 1</ambient>
+            <diffuse>0.84 0.11 0.20 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_shm1">
+      <static>true</static>
+      <pose>4.8 1.159591837027844 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.95 0.72 0.08 1</ambient>
+            <diffuse>0.95 0.72 0.08 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_shm2">
+      <static>true</static>
+      <pose>6.6 1.4552935268752623 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.56 0.76 0.12 1</ambient>
+            <diffuse>0.56 0.76 0.12 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_arc">
+      <static>true</static>
+      <pose>8.12214221586395 1.5716257778273592 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.10 0.53 0.23 1</ambient>
+            <diffuse>0.10 0.53 0.23 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_stop_go">
+      <static>true</static>
+      <pose>12.0 -1.8 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.08 0.74 0.95 1</ambient>
+            <diffuse>0.08 0.74 0.95 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_arc2">
+      <static>true</static>
+      <pose>10.29360054938699 0.9215777599048911 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.22 0.28 0.76 1</ambient>
+            <diffuse>0.22 0.28 0.76 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="crowd_obstacle_vary_0">
+      <static>true</static>
+      <pose>13.8 3.4 0.32 0 0 0</pose>
+      <link name="body">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.19</radius>
+              <length>0.60</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.87 0.20 0.59 1</ambient>
+            <diffuse>0.87 0.20 0.59 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

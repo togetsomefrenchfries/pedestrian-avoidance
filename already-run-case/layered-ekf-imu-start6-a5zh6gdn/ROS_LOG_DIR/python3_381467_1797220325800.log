@@ -1,0 +1,9 @@
+[INFO] [1797220362.507694709] [safety_supervisor]: Takeover: reverse-right, gap 0.10 m vs planner -0.25 m, contact in 1.5 s
+[INFO] [1797220363.008578868] [safety_supervisor]: Takeover: reverse, gap 0.09 m vs planner -0.27 m, contact in 1.4 s
+[INFO] [1797220367.362043229] [safety_supervisor]: Released reverse; planner gap 0.07 m
+[INFO] [1797220378.971677059] [safety_supervisor]: Takeover: forward-left, gap 0.08 m vs planner -0.27 m, contact in 1.5 s
+[INFO] [1797220380.091409274] [safety_supervisor]: Takeover: forward, gap -0.01 m vs planner -0.38 m, contact in 1.3 s
+[INFO] [1797220385.429549910] [safety_supervisor]: Released forward; planner gap 0.06 m
+[INFO] [1797220402.199901445] [safety_supervisor]: Takeover: forward-left, gap 0.06 m vs planner -0.26 m, contact in 1.5 s
+[INFO] [1797220403.880952597] [safety_supervisor]: Takeover: forward, gap -0.10 m vs planner -0.46 m, contact in 1.2 s
+[INFO] [1797220411.225283406] [safety_supervisor]: Released forward; planner gap 0.07 m

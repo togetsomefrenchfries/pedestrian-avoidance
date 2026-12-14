@@ -1,0 +1,57 @@
+{
+  "run": "layered-imm-imunoise-start4-3haz7k_y",
+  "outcome": "goal",
+  "elapsed_s": 99.9,
+  "min_gap_m": 0.122,
+  "min_gap_obstacle": "crowd_obstacle_arc2",
+  "min_gap_at_s": 77.2,
+  "max_offset_m": 0.06,
+  "reversing_s": 5.7,
+  "takeovers": 8,
+  "escape_ticks": {
+    "reverse-right": 6,
+    "reverse": 49,
+    "forward-left": 4,
+    "forward": 64,
+    "reverse-left": 2,
+    "forward-right": 6
+  },
+  "imm": {
+    "arc": {
+      "stationary": 0.09,
+      "uniform": 0.89,
+      "maneuver": 0.02,
+      "scans": 394
+    },
+    "belt": {
+      "stationary": 0.02,
+      "uniform": 0.96,
+      "maneuver": 0.02,
+      "scans": 1127
+    },
+    "shm": {
+      "stationary": 0.11,
+      "uniform": 0.87,
+      "maneuver": 0.02,
+      "scans": 440
+    },
+    "stop_go moving": {
+      "stationary": 0.07,
+      "uniform": 0.87,
+      "maneuver": 0.05,
+      "scans": 94
+    },
+    "stop_go paused": {
+      "stationary": 0.8,
+      "uniform": 0.15,
+      "maneuver": 0.05,
+      "scans": 69
+    },
+    "vary": {
+      "stationary": 0.04,
+      "uniform": 0.94,
+      "maneuver": 0.02,
+      "scans": 107
+    }
+  }
+}

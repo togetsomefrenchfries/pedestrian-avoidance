@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Replays · runs</title>
+<style>
+body { margin: 0; font: 13px/1.45 system-ui, sans-serif; background: #f9f9f9; color: #191919; }
+main { padding: 18px 22px; }
+h1 { font-size: 17px; margin: 0 0 10px; }
+table { border-collapse: collapse; background: #fff; border: 1px solid rgba(11,11,11,.1); }
+th, td { padding: 5px 12px; text-align: left; border-bottom: 1px solid #e7e7e7; font-variant-numeric: tabular-nums; }
+th { color: #666; font-weight: 600; cursor: pointer; user-select: none; }
+td:nth-child(n+4) { text-align: right; }
+a { color: #1f6fc9; }
+@media (prefers-color-scheme: dark) {
+  body { background: #0b0b0b; color: #efefef; } table { background: #191919; border-color: rgba(255,255,255,.1); }
+  th { color: #9c9c9c; } th, td { border-color: #303030; } a { color: #6aaaf0; }
+}
+</style></head><body><main>
+<h1>Trial replays · runs</h1>
+<p style="color:#888">Click a run to open its replay. Click a header to sort.</p>
+<table id="t"><thead><tr><th>Run</th><th>Crowd</th><th>Mode</th><th>Seed</th><th>Outcome</th>
+<th>Time (s)</th><th>Min true clearance (cm)</th><th>Min LiDAR (cm)</th></tr></thead>
+<tbody>
+<tr><td><a href="layered-ekf-imu-start4-bwzewc3j/replay.html">layered-ekf-imu-start4-bwzewc3j</a></td><td>mixed8</td><td>layered</td><td></td><td>goal</td><td>81.8</td><td>15.8</td><td>24.0</td></tr>
+<tr><td><a href="layered-ekf-imu-start6-a5zh6gdn/replay.html">layered-ekf-imu-start6-a5zh6gdn</a></td><td>mixed8</td><td>layered</td><td></td><td>goal</td><td>79.9</td><td>16.4</td><td>24.4</td></tr>
+<tr><td><a href="layered-ekf-imunoise-start4-f6o66ws0/replay.html">layered-ekf-imunoise-start4-f6o66ws0</a></td><td>mixed8</td><td>layered</td><td></td><td>goal</td><td>99.7</td><td>15.0</td><td>23.5</td></tr>
+<tr><td><a href="layered-ekf-imunoise-start6-6q7249fa/replay.html">layered-ekf-imunoise-start6-6q7249fa</a></td><td>mixed8</td><td>layered</td><td></td><td>goal</td><td>97.7</td><td>16.8</td><td>25.1</td></tr>
+<tr><td><a href="layered-imm-imunoise-start4-3haz7k_y/replay.html">layered-imm-imunoise-start4-3haz7k_y</a></td><td>mixed8</td><td>layered</td><td></td><td>goal</td><td>99.9</td><td>12.2</td><td>20.6</td></tr>
+<tr><td><a href="layered-imm-imunoise-start6-rwh12djd/replay.html">layered-imm-imunoise-start6-rwh12djd</a></td><td>mixed8</td><td>layered</td><td></td><td>goal</td><td>97.8</td><td>14.3</td><td>22.4</td></tr>
+<tr><td><a href="layered-imu-start4-2s0nnyed/replay.html">layered-imu-start4-2s0nnyed</a></td><td>mixed8</td><td>layered</td><td></td><td>goal</td><td>83.4</td><td>14.5</td><td>24.5</td></tr>
+<tr><td><a href="layered-imu-start6-wvlejc53/replay.html">layered-imu-start6-wvlejc53</a></td><td>mixed8</td><td>layered</td><td></td><td>goal</td><td>97.5</td><td>14.3</td><td>23.2</td></tr>
+</tbody></table></main>
+<script>
+document.querySelectorAll('th').forEach((th, col) => th.onclick = () => {
+  const body = document.querySelector('tbody'), rows = [...body.rows];
+  const dir = th.dataset.dir = th.dataset.dir === 'asc' ? 'desc' : 'asc';
+  rows.sort((a, b) => { const x = a.cells[col].textContent, y = b.cells[col].textContent;
+    const nx = parseFloat(x), ny = parseFloat(y);
+    const c = Number.isNaN(nx) || Number.isNaN(ny) ? x.localeCompare(y) : nx - ny;
+    return dir === 'asc' ? c : -c; });
+  rows.forEach(r => body.appendChild(r));
+});
+</script></body></html>
